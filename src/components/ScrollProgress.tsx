@@ -30,7 +30,7 @@ export function ScrollProgress() {
       className="b2tQXG_track"
       role="progressbar"
     >
-      <div className="b2tQXG_progress" style={{ width: `${progress}%` }} />
+      <div className="b2tQXG_progress" style={{ transform: `scaleX(${progress / 100})` }} />
     </div>
   );
 }
