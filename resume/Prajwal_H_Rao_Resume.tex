@@ -1,0 +1,273 @@
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+
+%-------------------------------------------
+% Page Setup
+%-------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\footskip}{6pt}
+
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.6in}
+\addtolength{\textwidth}{1.2in}
+\addtolength{\topmargin}{-0.75in}
+\addtolength{\textheight}{1.5in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+%-------------------------------------------
+% Section Formatting
+%-------------------------------------------
+\titleformat{\section}
+{\vspace{-5pt}\scshape\raggedright\large}
+{}{0em}{}
+[\color{black}\titlerule\vspace{-4pt}]
+
+%-------------------------------------------
+% ATS / Machine-readable PDF
+% pdfTeX only. Tectonic uses XeTeX.
+%-------------------------------------------
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+
+%-------------------------------------------
+% Custom Commands
+%-------------------------------------------
+\newcommand{\resumeItem}[1]{
+    \item\small{#1}
+}
+
+\newcommand{\resumeSubheading}[4]{
+    \vspace{-1pt}
+    \item
+    \textbf{#1}\hfill #2\\
+    \textit{\small#3}\hfill \textit{\small#4}
+    \vspace{1pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \textbf{#1}\hfill #2
+    \vspace{1pt}
+}
+
+\newcommand{\resumeSubHeadingListStart}{
+    \begin{itemize}[
+        leftmargin=0.15in,
+        label={},
+        itemsep=1pt,
+        parsep=0pt,
+        topsep=1pt
+    ]
+}
+
+\newcommand{\resumeSubHeadingListEnd}{
+    \end{itemize}
+}
+
+\newcommand{\resumeItemListStart}{
+    \begin{itemize}[
+        leftmargin=0.18in,
+        itemsep=1pt,
+        parsep=0pt,
+        topsep=1pt
+    ]
+}
+
+\newcommand{\resumeItemListEnd}{
+    \end{itemize}
+    \vspace{-2pt}
+}
+
+%-------------------------------------------
+%%%%%% RESUME STARTS HERE %%%%%%%%%%%%%%%%%%%
+%-------------------------------------------
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge Prajwal H Rao}\\[-1pt]
+    \small Front-End Software Engineer $|$ React \& TypeScript $|$ Shared UI Component Libraries\\[1pt]
+    \small Bengaluru, India $|$ +91 70222 65891 $|$
+    \href{mailto:prajwalhr0803@gmail.com}{prajwalhr0803@gmail.com} $|$
+    \href{https://linkedin.com/in/prajwal-h-rao-a5849825a}{linkedin.com/in/prajwal-h-rao-a5849825a}\\[1pt]
+    \small
+    \href{https://github.com/prajwalhr0803-hash}{github.com/prajwalhr0803-hash} $|$
+    \href{https://me-wi-site.vercel.app/}{me-wi-site.vercel.app}
+\end{center}
+
+%----------SUMMARY----------
+\section{Professional Summary}
+\resumeSubHeadingListStart
+\resumeItem{
+Front-end focused Software Engineer with 1 year of production experience building web applications with React, TypeScript, HTML, CSS, and JavaScript (ES6+). Built 20+ reusable components using atomic design principles, converted 15+ Figma designs into responsive interfaces, delivered 10+ production features, and integrated 15+ REST APIs across two client SaaS products. Works day to day with Git, JIRA, code review, and Agile/Scrum, and enjoys turning design specs into consistent, maintainable UI. Also building an agentic LLM + reinforcement learning framework for network troubleshooting, which adds Python, Docker, and DevOps depth to a front-end core.
+}
+\resumeSubHeadingListEnd
+
+%----------EDUCATION----------
+\section{Education}
+\resumeSubHeadingListStart
+
+\resumeSubheading
+{Acharya Institute of Technology}
+{Bengaluru, India}
+{Bachelor of Engineering in Information Science and Engineering, GPA: 8.6/10}
+{2021 -- 2025}
+
+\resumeSubHeadingListEnd
+
+%----------EXPERIENCE----------
+\section{Experience}
+\resumeSubHeadingListStart
+
+\resumeSubheading
+{Associate Software Engineer}
+{Nov 2025 -- Present}
+{Maplelabs Solutions Pvt. Ltd.}
+{Bengaluru, India}
+
+\resumeItemListStart
+\resumeItem{
+Built and maintained 20+ reusable React and Material UI components shared across modules of a POS mortgage application, reducing repeated UI implementation effort by approximately 30\%.
+}
+\resumeItem{
+Delivered 10+ production frontend features for client JazzX covering application intake, document workflows, processing, and approval tracking, working from product requirements and Figma specifications.
+}
+\resumeItem{
+Developed config-driven React/TypeScript pages using Redux and Material UI, so new screens could be assembled from configuration instead of custom code.
+}
+\resumeItem{
+Integrated and debugged 15+ RESTful APIs; used Git, JIRA, and code review across the full cycle of defining, building, and shipping features.
+}
+\resumeItem{
+Automated repetitive Figma-to-code implementation using Copilot and Codex, speeding up delivery of design-accurate UI.
+}
+\resumeItemListEnd
+
+\resumeSubheading
+{Software Engineering Intern}
+{Jun 2025 -- Oct 2025}
+{Maplelabs Solutions Pvt. Ltd.}
+{Bengaluru, India}
+
+\resumeItemListStart
+\resumeItem{
+Converted 15+ Figma wireframes into responsive React components with semantic HTML and CSS for the GDS Portal SaaS platform (client Versar).
+}
+\resumeItem{
+Built modular UI components following atomic design principles, laying groundwork for a consistent look and feel across the product.
+}
+\resumeItem{
+Built a production data analytics dashboard using React, Material UI, and REST APIs for reporting and visualization workflows.
+}
+\resumeItem{
+Debugged REST API and third-party integration issues using Postman and browser dev tools, working with Git and JIRA in an Agile team.
+}
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%----------PROJECTS----------
+\section{Projects}
+\resumeSubHeadingListStart
+
+\resumeProjectHeading
+{\textbf{POS Mortgage Application} $|$ \emph{React, TypeScript, Redux, Material UI, REST APIs}}
+{Nov 2025 -- Jun 2026}
+
+\resumeItemListStart
+\resumeItem{
+Developed production frontend modules for application intake, document upload, processing, and approval workflows using reusable, config-driven React components.
+}
+\resumeItem{
+Automated Figma-to-config-based React code generation with Copilot and Codex to reduce repetitive implementation effort.
+}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\textbf{GDS Portal} $|$ \emph{React, Material UI, HTML, CSS, Git, JIRA, Postman}}
+{Jul 2025 -- Sep 2025}
+
+\resumeItemListStart
+\resumeItem{
+Developed responsive React and Material UI frontend features for a SaaS platform delivering geospatial and digital solutions, translating Figma designs into working interfaces.
+}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\textbf{GEM Network Gym for LLM Fine-Tuning} $|$ \emph{Python, LLMs, RL, ContainerLab, Docker}}
+{Jul 2026 -- Present}
+
+\resumeItemListStart
+\resumeItem{
+Building an agentic LLM + RL framework for autonomous network configuration troubleshooting, using ContainerLab execution and iterative feedback to generate SFT/RLHF training data for BGP, OSPF, and interface/link issues.
+}
+\resumeItem{
+Designed an Input $\rightarrow$ Parse $\rightarrow$ Generate $\rightarrow$ Deploy $\rightarrow$ Learn $\rightarrow$ Export pipeline with a GEM-compatible \texttt{NetworkEnv}, pluggable Tinker RL and local SFT backends, schema-constrained LLM outputs, reward-based evaluation, and structured logging.
+}
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%----------SKILLS----------
+\section{Technical Skills}
+\begin{itemize}[
+    leftmargin=0.15in,
+    label={},
+    itemsep=1pt,
+    parsep=0pt,
+    topsep=1pt
+]
+\small
+\item{
+\textbf{Frontend:} React.js, TypeScript, JavaScript (ES6+), HTML5, CSS3, Next.js, Redux, Material UI, Tailwind CSS, Responsive Design, Atomic Design, Reusable Component Libraries, Figma-to-Code\\
+\textbf{Version Control \& SDLC:} Git, GitHub, Code Review, Agile, Scrum, JIRA, Full Software Development Life Cycle\\
+\textbf{Testing \& CI:} GitHub Actions (CI), API Testing with Postman, Debugging with Browser DevTools\\
+\textbf{Languages:} JavaScript, TypeScript, Python, Java, C, C++, SQL\\
+\textbf{Backend \& APIs:} RESTful APIs, Node.js, Express.js, Flask, MySQL, MongoDB\\
+\textbf{DevOps/Tools:} Docker, Kubernetes, Terraform, AWS, Nginx, Vercel, Linux, GitHub Copilot, Codex\\
+\textbf{AI/ML \& Network Automation:} LLMs, Reinforcement Learning, GEM, Ollama, HuggingFace, LoRA, SFT, RLHF, ContainerLab\\
+\textbf{CS Fundamentals:} Data Structures and Algorithms, DBMS, Operating Systems, OOP
+}
+\end{itemize}
+
+%----------CERTIFICATIONS----------
+\section{Certifications and Training}
+\begin{itemize}[
+    leftmargin=0.15in,
+    label={},
+    itemsep=1pt,
+    parsep=0pt,
+    topsep=1pt
+]
+\small
+\item{
+\textbf{Certifications:}
+\href{https://www.udemy.com/course-dashboard-redirect/?course_id=1921420}{Ultimate AWS Certified Developer Associate 2026 DVA-C02};
+The Ultimate 2025 Fullstack Web Development Bootcamp;
+The Complete Full-Stack Web Development Bootcamp;
+Learn Java Programming -- Beginner to Master\\
+\textbf{Training:} Docker, Python, AI for Developers
+}
+\end{itemize}
+
+%-------------------------------------------
+\end{document}
