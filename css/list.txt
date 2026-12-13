@@ -1,0 +1,5 @@
+/_next/static/immutable/chunks/02hj1n5ul8qmp.css
+/_next/static/immutable/chunks/1m-ut5gfxy-oz.css
+/_next/static/immutable/chunks/24bq7t3-4pqpc.css
+/_next/static/immutable/chunks/264p8rxy3-eyj.css
+/_next/static/immutable/chunks/2my3gt4xkr_55.css
