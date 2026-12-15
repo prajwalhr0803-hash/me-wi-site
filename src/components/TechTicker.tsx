@@ -19,7 +19,7 @@ export function TechTicker() {
               <ul key={copy} className="flex flex-none items-center gap-3 pr-3">
                 {TECH_TICKER_ITEMS.map((item) => (
                   <li key={item}>
-                    <Badge variant="secondary">{item}</Badge>
+                    <Badge variant="outline" className="border-white/70 bg-white/55 text-foreground backdrop-blur-sm">{item}</Badge>
                   </li>
                 ))}
               </ul>

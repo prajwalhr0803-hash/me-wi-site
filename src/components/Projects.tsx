@@ -1,114 +1,117 @@
 "use client";
 
-// Selected work. ToggleGroup filters featured and product lists.
+// Selected work. Line tabs switch real panels per filter.
 import { useState } from "react";
 import { Badge } from "@prajwalraopersonal/my-ui/badge";
 import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@prajwalraopersonal/my-ui/card";
-import {
-  ToggleGroup,
-  ToggleGroupItem,
-} from "@prajwalraopersonal/my-ui/toggle-group";
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@prajwalraopersonal/my-ui/tabs";
 import { PROJECTS, PROJECT_FILTERS } from "@/const/projects";
 import { SectionHeading } from "@/components/SectionHeading";
+import { PixelCat } from "@/components/PixelCat";
 
 export function Projects() {
-  // ToggleGroup keeps one active filter. Empty selection keeps prior filter.
-  const [filter, setFilter] = useState<string[]>(["all"]);
-  const active = filter[0] ?? "all";
+  const [filter, setFilter] = useState("all");
   const featured = PROJECTS.find((p) => p.category === "Agent development");
   const products = PROJECTS.filter((p) => p.category === "Product UI");
-  const showFeatured = active !== "product" && featured !== undefined;
-  const showProducts = active !== "agent";
+
+  function renderResults(mode: string) {
+    return (
+      <div className="flex flex-col gap-10">
+        {mode !== "product" && featured && (
+          <article className="grid gap-6 border-t-2 border-primary pt-8 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:gap-12">
+            <div className="flex flex-col items-start gap-4">
+              <Badge>{featured.category}</Badge>
+              <h2 className="text-3xl leading-tight font-semibold tracking-[-0.02em] text-balance md:text-4xl">
+                {featured.title}
+              </h2>
+              <p className="text-sm text-muted-foreground tabular-nums">{featured.period}</p>
+              <p className="max-w-[34rem] text-lg leading-relaxed text-pretty text-muted-foreground">
+                {featured.summary}
+              </p>
+            </div>
+            <ul className="flex list-disc flex-col gap-3 self-center pl-5 text-[1.05rem] leading-relaxed marker:text-primary">
+              {featured.highlights.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <div className="flex flex-wrap gap-2 border-t border-border pt-5 md:col-span-2">
+              {featured.technologies.map((tech) => (
+                <Badge key={tech} className="bg-black text-white">
+                  {tech}
+                </Badge>
+              ))}
+            </div>
+          </article>
+        )}
+
+        {mode !== "agent" && (
+          <div className="flex flex-col">
+            {products.map((project) => (
+              <article
+                key={project.title}
+                className="grid gap-3 border-b border-border py-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-x-12"
+              >
+                <div>
+                  <h3 className="text-xl font-semibold">{project.title}</h3>
+                  <span className="mt-1 block text-sm text-muted-foreground">{project.period}</span>
+                </div>
+                <div className="flex flex-col gap-3">
+                  <p className="leading-relaxed text-pretty text-muted-foreground">{project.summary}</p>
+                  <ul className="flex list-disc flex-col gap-2 pl-5 leading-relaxed">
+                    {project.highlights.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                  <p className="text-sm text-muted-foreground">{project.technologies.join(" / ")}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="section-band">
-      <section className="site-container py-[clamp(4.5rem,9vw,7.5rem)]" id="projects">
+      <section className="site-container py-[clamp(3.5rem,7vw,5.5rem)]" id="projects">
         <SectionHeading
           title="Interfaces shipped. Agents explored."
           intro="Client work stays at the product level; the independent build shows how I connect models, tools, and software."
         />
 
-        <ToggleGroup
-          variant="outline"
+        <Tabs
           value={filter}
           onValueChange={(value) => {
-            if (value.length > 0) setFilter(value);
+            if (value) setFilter(value);
           }}
-          aria-label="Filter projects"
-          className="flex flex-wrap gap-2"
         >
-          {PROJECT_FILTERS.map(({ value, label }) => (
-            <ToggleGroupItem key={value} value={value}>
-              {label}
-            </ToggleGroupItem>
-          ))}
-        </ToggleGroup>
-
-        <div aria-live="polite" className="mt-10 flex flex-col gap-10">
-          {showFeatured && featured && (
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-2xl">
-                  <h2>{featured.title}</h2>
-                </CardTitle>
-                <CardDescription>{featured.period}</CardDescription>
-                <CardAction>
-                  <Badge>{featured.category}</Badge>
-                </CardAction>
-              </CardHeader>
-              <CardContent className="flex flex-col gap-4">
-                <p className="leading-relaxed text-pretty text-muted-foreground">
-                  {featured.summary}
-                </p>
-                <ul className="flex list-disc flex-col gap-2 pl-5 leading-relaxed">
-                  {featured.highlights.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </CardContent>
-              <CardFooter className="flex flex-wrap gap-2">
-                {featured.technologies.map((tech) => (
-                  <Badge key={tech} variant="secondary">
-                    {tech}
-                  </Badge>
-                ))}
-              </CardFooter>
-            </Card>
-          )}
-
-          {showProducts && (
-            <div className="flex flex-col">
-              {products.map((project) => (
-                <article
-                  key={project.title}
-                  className="grid gap-3 border-b border-border py-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-x-12"
-                >
-                  <div>
-                    <h3 className="text-xl font-semibold">{project.title}</h3>
-                    <span className="mt-1 block text-sm text-muted-foreground">{project.period}</span>
-                  </div>
-                  <div className="flex flex-col gap-3">
-                    <p className="leading-relaxed text-pretty text-muted-foreground">{project.summary}</p>
-                    <ul className="flex list-disc flex-col gap-2 pl-5 leading-relaxed">
-                      {project.highlights.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                    <p className="text-sm text-muted-foreground">{project.technologies.join(" / ")}</p>
-                  </div>
-                </article>
+          <div className="flex flex-wrap items-center gap-3">
+            <TabsList aria-label="Filter projects">
+              {PROJECT_FILTERS.map(({ value, label }) => (
+                <TabsTrigger key={value} value={value} className="px-4 text-base">
+                  {label}
+                </TabsTrigger>
               ))}
-            </div>
-          )}
-        </div>
+            </TabsList>
+            <PixelCat
+              src="/cats/idle.png"
+              frames={10}
+              frameWidth={68}
+              aspectRatio="23/16"
+              className="pixel-cat-idle -ml-1 w-16"
+            />
+          </div>
+          {PROJECT_FILTERS.map(({ value }) => (
+            <TabsContent key={value} value={value} className="mt-10">
+              {renderResults(value)}
+            </TabsContent>
+          ))}
+        </Tabs>
       </section>
     </div>
   );

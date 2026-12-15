@@ -8,7 +8,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 export function Experience() {
   return (
     <div className="section-band-alt">
-      <section id="experience" className="site-container py-[clamp(4.5rem,9vw,7.5rem)]">
+      <section id="experience" className="site-container py-[clamp(3.5rem,7vw,5.5rem)]">
         <SectionHeading
           title="Building software with product teams."
           intro="Production UI, API integrations, and repeatable delivery at Maplelabs Solutions."
@@ -37,7 +37,7 @@ export function Experience() {
               </ul>
               <div aria-label="Technologies used" className="mt-2 flex flex-wrap gap-2 md:col-start-2">
                 {job.technologies.map((tech) => (
-                  <Badge key={tech} variant="secondary">
+                  <Badge key={tech} className="bg-black text-white">
                     {tech}
                   </Badge>
                 ))}

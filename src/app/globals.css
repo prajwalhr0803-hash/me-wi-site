@@ -2,38 +2,46 @@
 @import "@prajwalraopersonal/my-ui/theme.css";
 @source "../../node_modules/@prajwalraopersonal/my-ui/src/components/ui/button";
 @source "../../node_modules/@prajwalraopersonal/my-ui/src/components/ui/badge";
-@source "../../node_modules/@prajwalraopersonal/my-ui/src/components/ui/card";
-@source "../../node_modules/@prajwalraopersonal/my-ui/src/components/ui/toggle";
-@source "../../node_modules/@prajwalraopersonal/my-ui/src/components/ui/toggle-group";
+@source "../../node_modules/@prajwalraopersonal/my-ui/src/components/ui/tabs";
 @source "../../node_modules/@prajwalraopersonal/my-ui/src/components/ui/sheet";
 @source "../../node_modules/@prajwalraopersonal/my-ui/src/components/ui/progress";
 @source "../../node_modules/@prajwalraopersonal/my-ui/src/components/ui/accordion";
-@source "../../node_modules/@prajwalraopersonal/my-ui/src/components/ui/separator";
 
-/* Brand tokens. Map incumbent palette onto my-ui semantic tokens. */
+/* Brand tokens. Palette comes from Figma Clockwork scheme 46. */
+/* Derived shades use color-mix. Text pairs pass 4.5:1 contrast. Palette: gray #919599, off-white #f8f8f8, light gray #cdcdcb, peach #fba45c, orange #e56515. */
 :root {
-  --background: #f1f6ec;
-  --foreground: #26382d;
-  --card: #fff9ef;
-  --card-foreground: #26382d;
-  --popover: #fff9ef;
-  --popover-foreground: #26382d;
-  --primary: #9a3412;
-  --primary-foreground: #fff9ef;
-  --secondary: #e1e9d8;
-  --secondary-foreground: #26382d;
-  --muted: #e1e9d8;
-  --muted-foreground: #586d5b;
-  --accent: #f4c17a;
-  --accent-foreground: #26382d;
-  --border: #ced8c1;
-  --input: #b7c6a4;
-  --ring: #9a3412;
-  --radius: 0.6rem;
-  --surface: #f9e5cf;
+  --background: #f8f8f8;
+  --foreground: color-mix(in srgb, #919599 48%, #000000);
+  --card: #ffffff;
+  --card-foreground: color-mix(in srgb, #919599 48%, #000000);
+  --popover: #ffffff;
+  --popover-foreground: color-mix(in srgb, #919599 48%, #000000);
+  --primary: color-mix(in srgb, #e56515 62%, #000000);
+  --primary-foreground: #ffffff;
+  --secondary: color-mix(in srgb, #fba45c 45%, #f8f8f8);
+  --secondary-foreground: color-mix(in srgb, #919599 48%, #000000);
+  --muted: color-mix(in srgb, #cdcdcb 50%, #f8f8f8);
+  --muted-foreground: color-mix(in srgb, #919599 58%, #000000);
+  --accent: #e56515;
+  --accent-foreground: color-mix(in srgb, #919599 20%, #000000);
+  --border: color-mix(in srgb, #919599 45%, #f8f8f8);
+  --input: color-mix(in srgb, #919599 60%, #f8f8f8);
+  --ring: color-mix(in srgb, #e56515 62%, #000000);
+  --radius: 0.375rem;
+  --surface: #cdcdcb;
+}
+
+/* Chips. Larger text and smaller corners than package defaults. */
+[data-slot="badge"] {
+  height: auto;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  border-radius: 0.375rem;
 }
 
 html {
+  font-size: 106.25%;
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
 }
@@ -175,6 +183,10 @@ body {
 
 .pixel-cat-walk {
   --cat-duration: 1s;
+}
+
+.pixel-cat-idle {
+  --cat-duration: 1.5s;
 }
 
 .pixel-cat-licking {

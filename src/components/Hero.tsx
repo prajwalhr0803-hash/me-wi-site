@@ -12,7 +12,7 @@ export function Hero() {
     <div className="section-band">
       <section
         id="home"
-        className="site-container grid items-center gap-16 py-[clamp(4rem,8vw,7rem)] lg:grid-cols-[minmax(0,1.1fr)_minmax(18rem,0.9fr)]"
+        className="site-container grid items-center gap-12 py-[clamp(3.5rem,7vw,5.5rem)] lg:grid-cols-[minmax(0,1.1fr)_minmax(18rem,0.9fr)]"
       >
         <div className="hero-in max-w-[46rem]">
           <Badge variant="outline" className="mb-6 border-primary/40 text-primary">
@@ -22,25 +22,25 @@ export function Hero() {
           <h1 className="max-w-[11ch] text-[clamp(3.2rem,7.8vw,6rem)] leading-[0.99] font-semibold tracking-[-0.04em] text-balance">
             I build software from interface to infrastructure.
           </h1>
-          <p className="mt-7 max-w-[42rem] text-[clamp(1.05rem,1.7vw,1.25rem)] leading-relaxed text-pretty text-muted-foreground">
+          <p className="mt-6 max-w-[42rem] text-[clamp(1.125rem,1.8vw,1.375rem)] leading-relaxed text-pretty text-muted-foreground">
             Software engineer in Bengaluru working across React and TypeScript interfaces, backend APIs, cloud tooling, agent development, and AI integration.
           </p>
           <p className="mt-5 text-[0.92rem] font-medium text-primary">
             Open to new opportunities
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button size="lg" nativeButton={false} render={<a href="#projects" />}>
+            <Button size="lg" className="h-12 px-6 text-base" nativeButton={false} render={<a href="#projects" />}>
               View selected work
               <ArrowRight data-icon="inline-end" />
             </Button>
             <div className="flex items-center">
-              <Button size="lg" variant="outline" nativeButton={false} render={<a href="#contact" />}>
+              <Button size="lg" variant="outline" className="h-12 px-6 text-base" nativeButton={false} render={<a href="#contact" />}>
                 Contact me
               </Button>
               <PixelCat
                 src="/cats/walk.png"
                 frames={8}
-                frameWidth={80}
+                frameWidth={85}
                 aspectRatio="28/16"
                 className="pixel-cat-walk -ml-2 w-20"
               />

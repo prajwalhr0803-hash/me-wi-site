@@ -10,9 +10,9 @@ import { CERTIFICATIONS } from "@/const/education";
 export function Education() {
   return (
     <div className="section-band">
-      <section id="education" className="site-container py-[clamp(4.5rem,9vw,7.5rem)]">
+      <section id="education" className="site-container py-[clamp(3.5rem,7vw,5.5rem)]">
         <SectionHeading title="Education and continued practice." />
-        <div className="flex flex-col justify-between gap-4 border-y border-border py-6 sm:flex-row sm:items-start">
+        <div className="flex flex-col justify-between gap-4 border-t border-border py-6 sm:flex-row sm:items-start">
           <div>
             <h3 className="text-xl font-semibold">B.E. in Information Science and Engineering</h3>
             <p className="mt-1 text-muted-foreground">Acharya Institute of Technology</p>
@@ -24,10 +24,10 @@ export function Education() {
           </div>
         </div>
         <Accordion defaultValue={[]}>
-          <AccordionItem value="certifications" className="border-b border-border">
-            <AccordionTrigger className="font-semibold">Certifications and training</AccordionTrigger>
+          <AccordionItem value="certifications">
+            <AccordionTrigger className="bg-muted px-4 py-4 text-base font-semibold hover:bg-muted/70 hover:no-underline">Certifications and training</AccordionTrigger>
             <AccordionContent>
-              <ul className="flex list-disc flex-col gap-2 py-2 pl-5 leading-relaxed">
+              <ul className="flex list-disc flex-col gap-2 px-6 py-3 text-base leading-relaxed">
                 {CERTIFICATIONS.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
