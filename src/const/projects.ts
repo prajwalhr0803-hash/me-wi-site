@@ -2,50 +2,35 @@ import type { Project, ProjectFilter } from "@/types/projects/types";
 
 export const PROJECTS: Project[] = [
   {
-    title: "Tool-using agents with local language models",
+    title: "GEM Network Gym for LLM Fine-Tuning",
     period: "Jul 2026 – Present",
     summary:
-      "A Python framework that connects local models to tools and a contained simulator, then checks and records each agent run.",
+      "Building an agentic LLM + RL framework for autonomous network configuration troubleshooting, using ContainerLab execution and iterative feedback to generate SFT/RLHF training data for BGP, OSPF, and interface/link issues.",
     highlights: [
-      "Built a reusable loop for task parsing, action generation, tool calls, verification, and feedback.",
-      "Integrated Ollama and Hugging Face model workflows with simulator tooling.",
-      "Added structured outputs and logs so agent behavior is traceable.",
+      "Designed an Input → Parse → Generate → Deploy → Learn → Export pipeline with a GEM-compatible NetworkEnv, pluggable Tinker RL and local SFT backends, schema-constrained LLM outputs, reward-based evaluation, and structured logging.",
     ],
-    technologies: ["Python", "Ollama", "Hugging Face", "GEM", "ContainerLab"],
+    technologies: ["Python", "LLMs", "RL", "ContainerLab", "Docker"],
     category: "Agent development",
   },
   {
-    title: "Mortgage application workflows",
+    title: "POS Mortgage Application",
     period: "Nov 2025 – Jun 2026",
     summary:
-      "Production UI for a mortgage platform, spanning application intake, document upload, processing, and approval.",
+      "Developed production frontend modules for application intake, document upload, processing, and approval workflows using reusable, config-driven React components.",
     highlights: [
-      "Built reusable, config-driven React interfaces for multi-step workflows.",
-      "Integrated REST APIs and improved repeated UI delivery by approximately 30%.",
+      "Automated Figma-to-config-based React code generation with Copilot and Codex to reduce repetitive implementation effort.",
     ],
     technologies: ["React", "TypeScript", "Redux", "Material UI", "REST APIs"],
     category: "Product UI",
   },
   {
-    title: "Geospatial SaaS portal",
+    title: "GDS Portal",
     period: "Jul 2025 – Sep 2025",
-    summary: "Responsive frontend features for a SaaS platform delivering geospatial and digital services.",
+    summary: "Responsive frontend features for a SaaS platform delivering geospatial and digital solutions.",
     highlights: [
-      "Converted 15+ design wireframes into responsive React components.",
-      "Debugged API and third-party integration issues with Postman.",
+      "Developed responsive React and Material UI frontend features for a SaaS platform delivering geospatial and digital solutions, translating Figma designs into working interfaces.",
     ],
-    technologies: ["React", "Material UI", "HTML", "CSS", "REST APIs"],
-    category: "Product UI",
-  },
-  {
-    title: "Data analytics dashboard",
-    period: "Jun 2025 – Oct 2025",
-    summary: "A reporting dashboard that turns API data into readable reports and visualizations.",
-    highlights: [
-      "Built production dashboard views with React and Material UI.",
-      "Connected reporting workflows to REST APIs.",
-    ],
-    technologies: ["React", "Material UI", "REST APIs"],
+    technologies: ["React", "Material UI", "HTML", "CSS", "Git", "JIRA", "Postman"],
     category: "Product UI",
   },
 ];

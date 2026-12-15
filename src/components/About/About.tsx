@@ -1,7 +1,7 @@
 import { Download } from "lucide-react";
 import { Button } from "@prajwalraopersonal/my-ui/button";
-import { PixelCat } from "@/components/PixelCat";
-import { SectionHeading } from "@/components/SectionHeading";
+import { PixelCat } from "@/components/PixelCat/PixelCat";
+import { SectionHeading } from "@/components/SectionHeading/SectionHeading";
 
 export function About() {
   return (

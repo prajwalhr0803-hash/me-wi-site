@@ -10,8 +10,8 @@ import {
   TabsTrigger,
 } from "@prajwalraopersonal/my-ui/tabs";
 import { PROJECTS, PROJECT_FILTERS } from "@/const/projects";
-import { SectionHeading } from "@/components/SectionHeading";
-import { PixelCat } from "@/components/PixelCat";
+import { SectionHeading } from "@/components/SectionHeading/SectionHeading";
+import { PixelCat } from "@/components/PixelCat/PixelCat";
 
 export function Projects() {
   const [filter, setFilter] = useState("all");
@@ -22,28 +22,25 @@ export function Projects() {
     return (
       <div className="flex flex-col gap-10">
         {mode !== "product" && featured && (
-          <article className="grid gap-6 border-t-2 border-primary pt-8 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:gap-12">
-            <div className="flex flex-col items-start gap-4">
-              <Badge>{featured.category}</Badge>
-              <h2 className="text-3xl leading-tight font-semibold tracking-[-0.02em] text-balance md:text-4xl">
-                {featured.title}
-              </h2>
-              <p className="text-sm text-muted-foreground tabular-nums">{featured.period}</p>
-              <p className="max-w-[34rem] text-lg leading-relaxed text-pretty text-muted-foreground">
-                {featured.summary}
-              </p>
+          <article className="grid gap-3 border-t-2 border-primary py-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-x-12">
+            <div>
+              <h3 className="text-xl font-semibold">{featured.title}</h3>
+              <span className="mt-1 block text-sm text-muted-foreground">{featured.period}</span>
             </div>
-            <ul className="flex list-disc flex-col gap-3 self-center pl-5 text-[1.05rem] leading-relaxed marker:text-primary">
-              {featured.highlights.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <div className="flex flex-wrap gap-2 border-t border-border pt-5 md:col-span-2">
-              {featured.technologies.map((tech) => (
-                <Badge key={tech} className="bg-black text-white">
-                  {tech}
-                </Badge>
-              ))}
+            <div className="flex flex-col gap-3">
+              <p className="leading-relaxed text-pretty text-muted-foreground">{featured.summary}</p>
+              <ul className="flex list-disc flex-col gap-2 pl-5 leading-relaxed">
+                {featured.highlights.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <div className="flex flex-wrap gap-2">
+                {featured.technologies.map((tech) => (
+                  <Badge key={tech} className="bg-black text-white">
+                    {tech}
+                  </Badge>
+                ))}
+              </div>
             </div>
           </article>
         )}
@@ -53,7 +50,7 @@ export function Projects() {
             {products.map((project) => (
               <article
                 key={project.title}
-                className="grid gap-3 border-b border-border py-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-x-12"
+                className="grid gap-3 border-t-2 border-primary py-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-x-12"
               >
                 <div>
                   <h3 className="text-xl font-semibold">{project.title}</h3>

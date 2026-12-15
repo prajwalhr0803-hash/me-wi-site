@@ -1,14 +1,14 @@
-import { Navbar } from "@/components/Navbar";
-import { ScrollProgress } from "@/components/ScrollProgress";
-import { Hero } from "@/components/Hero";
-import { TechTicker } from "@/components/TechTicker";
-import { About } from "@/components/About";
-import { Experience } from "@/components/Experience";
-import { Projects } from "@/components/Projects";
-import { Toolkit } from "@/components/Toolkit";
-import { Education } from "@/components/Education";
-import { Contact } from "@/components/Contact";
-import { Footer } from "@/components/Footer";
+import { Navbar } from "@/components/Navbar/Navbar";
+import { ScrollProgress } from "@/components/ScrollProgress/ScrollProgress";
+import { Hero } from "@/components/Hero/Hero";
+import { TechTicker } from "@/components/TechTicker/TechTicker";
+import { About } from "@/components/About/About";
+import { Experience } from "@/components/Experience/Experience";
+import { Projects } from "@/components/Projects/Projects";
+import { Toolkit } from "@/components/Toolkit/Toolkit";
+import { Education } from "@/components/Education/Education";
+import { Contact } from "@/components/Contact/Contact";
+import { Footer } from "@/components/Footer/Footer";
 
 export default function Page() {
   return (

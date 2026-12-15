@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { PixelCatProps } from "@/types/pixelCat/types";
+import "./PixelCat.css";
 
 /**
  * Decorative animated pixel cat from a sprite strip.

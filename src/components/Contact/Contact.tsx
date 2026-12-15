@@ -1,8 +1,8 @@
 import { Mail, Phone } from "lucide-react";
 import { Button } from "@prajwalraopersonal/my-ui/button";
 import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/const/contact";
-import { GithubIcon, LinkedinIcon } from "@/components/SocialIcons";
-import { SectionHeading } from "@/components/SectionHeading";
+import { GithubIcon, LinkedinIcon } from "@/components/SocialIcons/SocialIcons";
+import { SectionHeading } from "@/components/SectionHeading/SectionHeading";
 
 export function Contact() {
   return (

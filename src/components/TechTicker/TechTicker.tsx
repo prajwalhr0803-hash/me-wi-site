@@ -3,6 +3,7 @@
 // Badge uses a hook. This section needs a client boundary.
 import { Badge } from "@prajwalraopersonal/my-ui/badge";
 import { TECH_TICKER_ITEMS } from "@/const/techTicker";
+import "./TechTicker.css";
 
 export function TechTicker() {
   return (

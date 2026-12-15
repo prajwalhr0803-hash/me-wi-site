@@ -3,7 +3,7 @@
 // Badge uses a hook. This section needs a client boundary.
 import { Badge } from "@prajwalraopersonal/my-ui/badge";
 import { JOBS } from "@/const/experience";
-import { SectionHeading } from "@/components/SectionHeading";
+import { SectionHeading } from "@/components/SectionHeading/SectionHeading";
 
 export function Experience() {
   return (

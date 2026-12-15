@@ -4,7 +4,8 @@
 import { ArrowRight, MapPin } from "lucide-react";
 import { Badge } from "@prajwalraopersonal/my-ui/badge";
 import { Button } from "@prajwalraopersonal/my-ui/button";
-import { PixelCat } from "@/components/PixelCat";
+import { PixelCat } from "@/components/PixelCat/PixelCat";
+import "./Hero.css";
 import { HERO_LAYERS } from "@/const/hero";
 
 export function Hero() {

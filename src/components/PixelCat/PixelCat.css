@@ -1,0 +1,35 @@
+/* Pixel cats. Sprite strips step frame by frame. */
+.pixel-cat {
+  display: block;
+  background-repeat: no-repeat;
+  background-size: calc(var(--cat-frames) * var(--cat-frame-w)) 100%;
+  image-rendering: pixelated;
+  animation: pixel-cat-steps var(--cat-duration, 1s) steps(var(--cat-frames)) infinite;
+}
+
+.pixel-cat-walk {
+  --cat-duration: 1s;
+}
+
+.pixel-cat-idle {
+  --cat-duration: 1.5s;
+}
+
+.pixel-cat-licking {
+  --cat-duration: 1.25s;
+}
+
+@keyframes pixel-cat-steps {
+  from {
+    background-position-x: 0px;
+  }
+  to {
+    background-position-x: calc(var(--cat-frames) * var(--cat-frame-w) * -1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-cat {
+    animation: none;
+  }
+}

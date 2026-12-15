@@ -4,7 +4,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@prajwalraopersonal/my-ui/accordion";
-import { SectionHeading } from "@/components/SectionHeading";
+import { SectionHeading } from "@/components/SectionHeading/SectionHeading";
 import { CERTIFICATIONS } from "@/const/education";
 
 export function Education() {

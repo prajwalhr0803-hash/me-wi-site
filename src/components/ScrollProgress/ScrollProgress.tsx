@@ -4,6 +4,7 @@
 // Label stays hidden. Scroll position signals orientation only.
 import { useEffect, useState } from "react";
 import { Progress } from "@prajwalraopersonal/my-ui/progress";
+import "./ScrollProgress.css";
 
 export function ScrollProgress() {
   const [progress, setProgress] = useState(0);
