@@ -98,9 +98,8 @@ export function Projects() {
             <PixelCat
               src="/cats/idle.png"
               frames={10}
-              frameWidth={68}
               aspectRatio="23/16"
-              className="pixel-cat-idle -ml-1 w-16"
+              className="pixel-cat-idle -ml-1 w-12 sm:w-16"
             />
           </div>
           {PROJECT_FILTERS.map(({ value }) => (

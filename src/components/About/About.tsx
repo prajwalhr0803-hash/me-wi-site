@@ -28,9 +28,8 @@ export function About() {
             <PixelCat
               src="/cats/licking.png"
               frames={5}
-              frameWidth={51}
               aspectRatio="15/18"
-              className="pixel-cat-licking -mb-2 ml-14 w-12"
+              className="pixel-cat-licking -mb-2 ml-10 w-10 sm:ml-12 sm:w-12 lg:ml-14 lg:w-14"
             />
             <Button
               size="lg"

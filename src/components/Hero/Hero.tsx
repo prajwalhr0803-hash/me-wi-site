@@ -41,9 +41,8 @@ export function Hero() {
               <PixelCat
                 src="/cats/walk.png"
                 frames={8}
-                frameWidth={85}
                 aspectRatio="28/16"
-                className="pixel-cat-walk -ml-2 w-20"
+                className="pixel-cat-walk -ml-2 w-14 sm:w-16 lg:w-20"
               />
             </div>
           </div>
