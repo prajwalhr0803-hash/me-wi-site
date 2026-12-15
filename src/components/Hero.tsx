@@ -1,74 +1,77 @@
-// Rebuilt from the live me-wi portfolio.
-import type { CSSProperties } from "react";
+"use client";
+
+// Badge uses a hook. This section needs a client boundary.
+import { ArrowRight, MapPin } from "lucide-react";
+import { Badge } from "@prajwalraopersonal/my-ui/badge";
+import { Button } from "@prajwalraopersonal/my-ui/button";
+import { PixelCat } from "@/components/PixelCat";
+import { HERO_LAYERS } from "@/const/hero";
 
 export function Hero() {
   return (
-    <div className="U7NDMG_sectionBand U7NDMG_greenBand">
-      <section id="home" className="site-container fYnnSG_hero">
-        <div className="fYnnSG_copy">
-          <span data-theme="portfolio" className="badge badge-md badge-primary badge-outline fYnnSG_location" style={{ "--badge-color": "var(--color-primary)", "--me-wi-color": "var(--color-primary)", "--badge-fg": "var(--color-primary-content)" } as CSSProperties}>
+    <div className="section-band">
+      <section
+        id="home"
+        className="site-container grid items-center gap-16 py-[clamp(4rem,8vw,7rem)] lg:grid-cols-[minmax(0,1.1fr)_minmax(18rem,0.9fr)]"
+      >
+        <div className="hero-in max-w-[46rem]">
+          <Badge variant="outline" className="mb-6 border-primary/40 text-primary">
+            <MapPin data-icon="inline-start" />
             Bengaluru, India
-          </span>
-          <h1 className="fYnnSG_title">
+          </Badge>
+          <h1 className="max-w-[11ch] text-[clamp(3.2rem,7.8vw,6rem)] leading-[0.99] font-semibold tracking-[-0.04em] text-balance">
             I build software from interface to infrastructure.
           </h1>
-          <p className="fYnnSG_summary">
+          <p className="mt-7 max-w-[42rem] text-[clamp(1.05rem,1.7vw,1.25rem)] leading-relaxed text-pretty text-muted-foreground">
             Software engineer in Bengaluru working across React and TypeScript interfaces, backend APIs, cloud tooling, agent development, and AI integration.
           </p>
-          <p className="fYnnSG_availability">
+          <p className="mt-5 text-[0.92rem] font-medium text-primary">
             Open to new opportunities
           </p>
-          <div className="fYnnSG_actions">
-            <a className="fYnnSG_primaryAction" href="#projects">
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Button size="lg" nativeButton={false} render={<a href="#projects" />}>
               View selected work
-            </a>
-            <a className="fYnnSG_secondaryAction" href="#contact">
-              Contact me
-            </a>
+              <ArrowRight data-icon="inline-end" />
+            </Button>
+            <div className="flex items-center">
+              <Button size="lg" variant="outline" nativeButton={false} render={<a href="#contact" />}>
+                Contact me
+              </Button>
+              <PixelCat
+                src="/cats/walk.png"
+                frames={8}
+                frameWidth={80}
+                aspectRatio="28/16"
+                className="pixel-cat-walk -ml-2 w-20"
+              />
+            </div>
           </div>
         </div>
-        <div className="fYnnSG_visual">
-          <figure className="fYnnSG_portraitStage">
-            <div className="fYnnSG_portraitArch" aria-hidden="true"></div>
-            <img alt="Portrait of Prajwal H Rao" loading="eager" width="960" height="1280" decoding="async" className="fYnnSG_portrait" style={{ color: "transparent" }} sizes="(max-width: 760px) 72vw, 36vw" src="/logo.png" />
+        <div className="grid gap-7">
+          <figure className="relative h-[clamp(21rem,36vw,30rem)] overflow-hidden">
+            <div className="absolute top-1/2 left-1/2 aspect-square w-[min(82%,25rem)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent" aria-hidden="true" />
+            <img
+              alt="Portrait of Prajwal H Rao"
+              loading="eager"
+              width="960"
+              height="1280"
+              decoding="async"
+              className="relative z-10 h-full w-full object-contain object-bottom"
+              sizes="(max-width: 760px) 72vw, 36vw"
+              src="/logo.png"
+            />
           </figure>
-          <aside className="fYnnSG_buildMap" aria-label="Areas of software development">
-            <p className="fYnnSG_mapHeading">
+          <aside aria-label="Areas of software development">
+            <p className="mb-4 text-[0.92rem] text-muted-foreground">
               How I work across a product
             </p>
-            <ol className="fYnnSG_layers">
-              <li className="fYnnSG_layer">
-                <span>
-                  Interface
-                </span>
-                <span>
-                  React · TypeScript · Flutter · Redux · Material UI
-                </span>
-              </li>
-              <li className="fYnnSG_layer">
-                <span>
-                  Backend
-                </span>
-                <span>
-                  Node.js · Express · Flask · Python · REST APIs
-                </span>
-              </li>
-              <li className="fYnnSG_layer">
-                <span>
-                  Agents
-                </span>
-                <span>
-                  Agent development · Context engineering · Ollama
-                </span>
-              </li>
-              <li className="fYnnSG_layer">
-                <span>
-                  Delivery
-                </span>
-                <span>
-                  AWS · Docker · Kubernetes · Terraform · Linux
-                </span>
-              </li>
+            <ol className="border-t border-border">
+              {HERO_LAYERS.map(([name, stack]) => (
+                <li key={name} className="grid grid-cols-[6rem_1fr] gap-4 border-b border-border py-3">
+                  <span className="font-semibold">{name}</span>
+                  <span className="text-sm text-muted-foreground">{stack}</span>
+                </li>
+              ))}
             </ol>
           </aside>
         </div>

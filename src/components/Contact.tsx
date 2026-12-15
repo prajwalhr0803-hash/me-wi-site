@@ -1,35 +1,50 @@
-// Rebuilt from the live me-wi portfolio.
-import type { CSSProperties } from "react";
+import { ArrowUpRight, Mail, Phone } from "lucide-react";
+import { Button } from "@prajwalraopersonal/my-ui/button";
+import { SectionHeading } from "@/components/SectionHeading";
 
 export function Contact() {
   return (
-    <div className="U7NDMG_sectionBand U7NDMG_orangeBand">
-      <section id="contact" className="site-container site-section iqBh2W_contact">
-        <header className="section-heading">
-          <p className="section-eyebrow">
-            Contact
-          </p>
-          <h2 className="section-title">
-            Have a project or role in mind?
-          </h2>
-          <p className="section-intro">
-            I’m open to conversations about product engineering, full-stack work, and practical agent development.
-          </p>
-        </header>
-        <div className="iqBh2W_details">
-          <a data-theme="portfolio" className="link link-hover link-md link-primary iqBh2W_email" style={{ "--me-wi-color": "var(--color-primary)" } as CSSProperties} href="mailto:prajwalhr0803@gmail.com">
+    <div className="section-band-alt">
+      <section
+        id="contact"
+        className="site-container grid items-end gap-12 py-[clamp(4.5rem,9vw,7.5rem)] lg:grid-cols-[minmax(0,1fr)_minmax(15rem,0.7fr)] lg:gap-24"
+      >
+        <SectionHeading
+          title="Have a project or role in mind?"
+          intro="I’m open to conversations about product engineering, full-stack work, and practical agent development."
+        />
+        <div className="flex flex-col items-start gap-4">
+          <Button
+            variant="link"
+            size="lg"
+            className="h-auto px-0 text-[clamp(1.15rem,2vw,1.6rem)] font-medium text-primary"
+            nativeButton={false}
+            render={<a href="mailto:prajwalhr0803@gmail.com" />}
+          >
+            <Mail data-icon="inline-start" />
             prajwalhr0803@gmail.com
-          </a>
-          <a data-theme="portfolio" className="link link-hover link-md link-secondary link-outline" style={{ "--me-wi-color": "var(--color-secondary)" } as CSSProperties} href="tel:+917022265891">
+          </Button>
+          <Button variant="outline" nativeButton={false} render={<a href="tel:+917022265891" />}>
+            <Phone data-icon="inline-start" />
             +91 70222 65891
-          </a>
-          <nav className="iqBh2W_socials" aria-label="Social profiles">
-            <a data-theme="portfolio" className="link link-hover link-md" href="https://github.com/prajwalhr0803-hash" target="_blank" rel="noreferrer">
+          </Button>
+          <nav aria-label="Social profiles" className="mt-2 flex gap-1">
+            <Button
+              variant="ghost"
+              nativeButton={false}
+              render={<a href="https://github.com/prajwalhr0803-hash" target="_blank" rel="noreferrer" />}
+            >
               GitHub
-            </a>
-            <a data-theme="portfolio" className="link link-hover link-md" href="https://linkedin.com/in/prajwal-h-rao-a5849825a" target="_blank" rel="noreferrer">
+              <ArrowUpRight data-icon="inline-end" />
+            </Button>
+            <Button
+              variant="ghost"
+              nativeButton={false}
+              render={<a href="https://linkedin.com/in/prajwal-h-rao-a5849825a" target="_blank" rel="noreferrer" />}
+            >
               LinkedIn
-            </a>
+              <ArrowUpRight data-icon="inline-end" />
+            </Button>
           </nav>
         </div>
       </section>

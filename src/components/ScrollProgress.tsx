@@ -1,8 +1,9 @@
 "use client";
 
-// Thin progress bar under the navbar. Width follows page scroll.
-
+// Fixed progress bar under the navbar. Value follows page scroll.
+// Label stays hidden. Scroll position signals orientation only.
 import { useEffect, useState } from "react";
+import { Progress } from "@prajwalraopersonal/my-ui/progress";
 
 export function ScrollProgress() {
   const [progress, setProgress] = useState(0);
@@ -21,16 +22,5 @@ export function ScrollProgress() {
     };
   }, []);
 
-  return (
-    <div
-      aria-label="Page scroll progress"
-      aria-valuemax={100}
-      aria-valuemin={0}
-      aria-valuenow={Math.round(progress)}
-      className="b2tQXG_track"
-      role="progressbar"
-    >
-      <div className="b2tQXG_progress" style={{ transform: `scaleX(${progress / 100})` }} />
-    </div>
-  );
+  return <Progress value={progress} aria-label="Page scroll progress" className="scroll-progress" />;
 }
