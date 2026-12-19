@@ -9,10 +9,14 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/ibm-plex-serif": "^5.3.1",
     "@prajwalraopersonal/agent-skills": "^0.1.1",
-    "@prajwalraopersonal/my-ui": "^0.1.0",
+    "@prajwalraopersonal/my-ui": "^0.1.1",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
+    "lenis": "^1.3.32",
     "lucide-react": "^1.92.0",
     "next": "^16.5.0",
     "react": "^19.3.1",

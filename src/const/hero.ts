@@ -1,6 +1,9 @@
-export const HERO_LAYERS: Array<[string, string]> = [
-  ["Interface", "React · TypeScript · Flutter · Redux · Material UI"],
-  ["Backend", "Node.js · Express · Flask · Python · REST APIs"],
-  ["Agents", "Agent development · Context engineering · Ollama"],
-  ["Delivery", "AWS · Docker · Kubernetes · Terraform · Linux"],
-];
+export const HERO = {
+  name: "Prajwal H Rao",
+  role: "Software engineer · full stack",
+  place: "Bengaluru, India",
+  year: "2026",
+  availability: "Open to new roles",
+  intro:
+    "React and TypeScript on the front, Node and Python behind it, agents and cloud underneath. Production work at Maplelabs since 2025, plus an independent agent build that is still running.",
+} as const;

@@ -1,7 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
+import { SmoothScroll } from "@/components/SmoothScroll/SmoothScroll";
+import { RevealObserver } from "@/components/RevealObserver/RevealObserver";
+import { StatusRail } from "@/components/StatusRail/StatusRail";
 
 export const metadata: Metadata = {
   title: "Prajwal H Rao | Software Engineer",
@@ -9,11 +12,23 @@ export const metadata: Metadata = {
     "Software engineer in Bengaluru building thoughtful interfaces, backend services, cloud tooling, and practical AI agents.",
 };
 
+export const viewport: Viewport = {
+  themeColor: "#0b1222",
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js')",
+          }}
+        />
         {children}
+        <StatusRail />
+        <SmoothScroll />
+        <RevealObserver />
         <SpeedInsights />
         <Analytics />
       </body>

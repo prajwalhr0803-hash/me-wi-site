@@ -1,53 +1,132 @@
 @import "tailwindcss";
-@import "@prajwalraopersonal/my-ui/theme.css";
-@source "../../node_modules/@prajwalraopersonal/my-ui/src/components/ui/button";
-@source "../../node_modules/@prajwalraopersonal/my-ui/src/components/ui/badge";
-@source "../../node_modules/@prajwalraopersonal/my-ui/src/components/ui/tabs";
-@source "../../node_modules/@prajwalraopersonal/my-ui/src/components/ui/sheet";
-@source "../../node_modules/@prajwalraopersonal/my-ui/src/components/ui/progress";
-@source "../../node_modules/@prajwalraopersonal/my-ui/src/components/ui/accordion";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-serif/400.css";
+@import "@fontsource/ibm-plex-serif/500.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
 
-/* Brand tokens. Palette comes from Figma Clockwork scheme 46. */
-/* Derived shades use color-mix. Text pairs pass 4.5:1 contrast. Palette: gray #919599, off-white #f8f8f8, light gray #cdcdcb, peach #fba45c, orange #e56515. */
+@source "../../node_modules/@prajwalraopersonal/my-ui/src";
+
+/*
+  Warm dossier. The ground is beige paper, the ink is dark umber, and the one
+  accent is the orange carried from the old site and the pixel cats. The
+  pinned scroll scenes sit on a deeper beige, like a second sheet of stock.
+*/
 :root {
-  --background: #f8f8f8;
-  --foreground: color-mix(in srgb, #919599 48%, #000000);
-  --card: #ffffff;
-  --card-foreground: color-mix(in srgb, #919599 48%, #000000);
-  --popover: #ffffff;
-  --popover-foreground: color-mix(in srgb, #919599 48%, #000000);
-  --primary: color-mix(in srgb, #e56515 62%, #000000);
-  --primary-foreground: #ffffff;
-  --secondary: color-mix(in srgb, #fba45c 45%, #f8f8f8);
-  --secondary-foreground: color-mix(in srgb, #919599 48%, #000000);
-  --muted: color-mix(in srgb, #cdcdcb 50%, #f8f8f8);
-  --muted-foreground: color-mix(in srgb, #919599 58%, #000000);
-  --accent: #e56515;
-  --accent-foreground: color-mix(in srgb, #919599 20%, #000000);
-  --border: color-mix(in srgb, #919599 45%, #f8f8f8);
-  --input: color-mix(in srgb, #919599 60%, #f8f8f8);
-  --ring: color-mix(in srgb, #e56515 62%, #000000);
+  --background: #efe9da;
+  --foreground: #241b12;
+  --card: #f5f0e4;
+  --card-foreground: #241b12;
+  --popover: #f5f0e4;
+  --popover-foreground: #241b12;
+  --primary: #a83f09;
+  --primary-foreground: #f8f3e8;
+  --secondary: #e5dcc8;
+  --secondary-foreground: #241b12;
+  --muted: #e7dfcd;
+  --muted-foreground: #6a5d4a;
+  --accent: #c24e0d;
+  --accent-foreground: #f8f3e8;
+  --destructive: #a3341b;
+  --border: rgb(36 27 18 / 0.18);
+  --input: rgb(36 27 18 / 0.26);
+  --ring: #a83f09;
+  --chart-1: #a83f09;
+  --chart-2: #6a5d4a;
+  --chart-3: #241b12;
+  --chart-4: #a08a67;
+  --chart-5: #cdc3ac;
   --radius: 0.375rem;
-  --surface: #cdcdcb;
+  --sidebar: #e7dfcd;
+  --sidebar-foreground: #241b12;
+  --sidebar-primary: #a83f09;
+  --sidebar-primary-foreground: #f8f3e8;
+  --sidebar-accent: #e5dcc8;
+  --sidebar-accent-foreground: #241b12;
+  --sidebar-border: rgb(36 27 18 / 0.18);
+  --sidebar-ring: #a83f09;
 }
 
-/* Chips. Larger text and smaller corners than package defaults. */
-[data-slot="badge"] {
-  height: auto;
-  padding: 0.375rem 0.75rem;
-  font-size: 0.8125rem;
-  line-height: 1.25;
-  border-radius: 0.375rem;
+@theme inline {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* The pinned scroll scenes: a deeper sheet of the same warm stock. */
+.ground-ink {
+  --background: #e2d7c0;
+  --foreground: #241b12;
+  --card: #e9e0cc;
+  --card-foreground: #241b12;
+  --muted: #dcd1b8;
+  --muted-foreground: #5e523f;
+  --primary: #963a07;
+  --primary-foreground: #f8f3e8;
+  --secondary: #dcd1b8;
+  --secondary-foreground: #241b12;
+  --accent: #963a07;
+  --accent-foreground: #f8f3e8;
+  --border: rgb(36 27 18 / 0.24);
+  --input: rgb(36 27 18 / 0.3);
+  --ring: #963a07;
+  background: var(--background);
+  color: var(--foreground);
 }
 
 html {
-  font-size: 106.25%;
-  scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  background: var(--background);
+  overflow-x: clip;
 }
 
 body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 ::selection {
@@ -56,27 +135,36 @@ body {
 }
 
 :focus-visible {
-  outline: 3px solid var(--ring);
+  outline: 2px solid var(--ring);
   outline-offset: 3px;
 }
 
-.site-container {
-  width: min(1120px, 100% - 3rem);
+/* The page's one container. Six viewport points of margin, capped at 1240px. */
+.shell {
+  width: min(1240px, 100% - clamp(2rem, 6vw, 6rem));
   margin-inline: auto;
 }
 
-@media (max-width: 760px) {
-  .site-container {
-    width: calc(100% - 2rem);
-  }
+/* Section label: small caps sans, not mono. Mono is kept for data. */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
-.section-band {
-  background: var(--background);
+/* Numbers, periods, percentages: things with digits get the mono. */
+.data {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
 }
 
-.section-band-alt {
-  background: var(--surface);
+.hairline {
+  border-top: 1px solid var(--border);
 }
 
 .skip-link {
@@ -96,8 +184,25 @@ body {
   transform: translateY(0);
 }
 
+/* Reveals: hidden only once the inline script has marked the document. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

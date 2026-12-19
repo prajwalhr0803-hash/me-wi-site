@@ -1,0 +1,5 @@
+/* The reel starts flush with the page container and runs off the right edge. */
+.work-track {
+  padding-left: max(clamp(1rem, 3vw, 3rem), calc((100vw - 1240px) / 2));
+  padding-right: clamp(1rem, 3vw, 3rem);
+}

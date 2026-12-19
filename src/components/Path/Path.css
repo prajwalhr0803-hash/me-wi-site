@@ -1,0 +1,4 @@
+/* The drawn path: keep the caption from jumping as it changes. */
+[data-slot="draw-path"] > div[aria-live="polite"] {
+  min-height: 3.5rem;
+}

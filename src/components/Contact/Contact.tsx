@@ -1,79 +1,56 @@
-import { Mail, Phone } from "lucide-react";
-import { Button } from "@prajwalraopersonal/my-ui/button";
+import { ArrowUpRight } from "lucide-react";
 import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/const/contact";
 import { GithubIcon, LinkedinIcon } from "@/components/SocialIcons/SocialIcons";
-import { SectionHeading } from "@/components/SectionHeading/SectionHeading";
 
 export function Contact() {
   return (
-    <div className="section-band-alt">
-      <section
-        id="contact"
-        className="site-container grid items-center gap-12 py-[clamp(3.5rem,7vw,5.5rem)] lg:grid-cols-[minmax(0,1fr)_minmax(20rem,0.85fr)] lg:gap-16"
-      >
-        <SectionHeading
-          title="Have a project or role in mind?"
-          intro="I’m open to conversations about product engineering, full-stack work, and practical agent development."
-        />
-        <div className="flex flex-col gap-6 rounded-xl border border-border bg-card p-7">
-          <div className="flex items-center gap-4">
-            <span
-              aria-hidden="true"
-              className="flex size-11 shrink-0 items-center justify-center rounded-lg border border-border bg-muted text-primary [&_svg]:size-5"
-            >
-              <Mail />
-            </span>
-            <div className="flex min-w-0 flex-col">
-              <span className="text-sm text-muted-foreground">Email</span>
-              <a
-                href={`mailto:${CONTACT_EMAIL}`}
-                className="text-lg leading-snug font-semibold break-all text-primary underline decoration-2 underline-offset-4 hover:text-primary/80"
-              >
-                {CONTACT_EMAIL}
-              </a>
-            </div>
-          </div>
-          <div className="flex items-center gap-4">
-            <span
-              aria-hidden="true"
-              className="flex size-11 shrink-0 items-center justify-center rounded-lg border border-border bg-muted text-primary [&_svg]:size-5"
-            >
-              <Phone />
-            </span>
-            <div className="flex min-w-0 flex-col">
-              <span className="text-sm text-muted-foreground">Phone</span>
-              <a
-                href="tel:+917022265891"
-                className="text-base font-medium text-foreground hover:text-primary"
-              >
-                +91 70222 65891
-              </a>
-            </div>
-          </div>
-          <div className="flex gap-3">
-            <Button
-              variant="outline"
-              size="lg"
-              className="h-11 flex-1 border-transparent bg-[#181717] text-white hover:bg-[#181717]/85"
-              nativeButton={false}
-              render={<a href={GITHUB_URL} target="_blank" rel="noreferrer" />}
-            >
-              <GithubIcon data-icon="inline-start" />
-              GitHub
-            </Button>
-            <Button
-              variant="outline"
-              size="lg"
-              className="h-11 flex-1 border-transparent bg-[#0a66c2] text-white hover:bg-[#0a66c2]/85"
-              nativeButton={false}
-              render={<a href={LINKEDIN_URL} target="_blank" rel="noreferrer" />}
-            >
-              <LinkedinIcon data-icon="inline-start" />
-              LinkedIn
-            </Button>
-          </div>
+    <section id="contact" className="relative pt-20 pb-24 md:pt-28 md:pb-32">
+      <div className="shell">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-border pb-4">
+          <p className="eyebrow text-primary">06 / Contact</p>
+          <p className="eyebrow text-muted-foreground">Open to roles and projects</p>
         </div>
-      </section>
-    </div>
+
+        <h2 className="mt-12 max-w-[18ch] font-serif text-[clamp(2.6rem,7vw,6rem)] leading-[0.95] font-normal tracking-[-0.02em] text-balance">
+          Have a project or role in mind?
+        </h2>
+
+        <a
+          href={`mailto:${CONTACT_EMAIL}`}
+          className="group mt-12 flex max-w-full items-center gap-4 border-b border-border pb-4 font-mono text-[clamp(0.95rem,2.4vw,1.9rem)] tracking-[-0.02em] break-all transition-colors duration-200 hover:border-primary hover:text-primary"
+        >
+          {CONTACT_EMAIL}
+          <ArrowUpRight
+            aria-hidden="true"
+            className="size-[0.8em] shrink-0 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+          />
+        </a>
+
+        <div className="eyebrow mt-14 flex flex-wrap items-center gap-x-10 gap-y-4 text-muted-foreground">
+          <a
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-2 transition-colors hover:text-foreground"
+          >
+            <GithubIcon className="size-3.5" />
+            GitHub
+          </a>
+          <a
+            href={LINKEDIN_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-2 transition-colors hover:text-foreground"
+          >
+            <LinkedinIcon className="size-3.5" />
+            LinkedIn
+          </a>
+          <a href="tel:+917022265891" className="transition-colors hover:text-foreground">
+            +91 70222 65891
+          </a>
+          <span>Bengaluru, India</span>
+        </div>
+      </div>
+    </section>
   );
 }

@@ -5,9 +5,6 @@ export interface Project {
   highlights: string[];
   technologies: string[];
   category: "Agent development" | "Product UI";
-}
-
-export interface ProjectFilter {
-  value: string;
-  label: string;
+  /** Small diagram drawn beside the card's tech line. */
+  mark: "graph" | "form" | "map";
 }

@@ -1,39 +1,53 @@
-/* Hero entrance. One staged moment, staggered by child. */
+/* Hero entrance. One staged moment, staggered by child, house curve. */
 .hero-in > * {
-  animation: hero-in 0.62s ease-out both;
+  animation: hero-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .hero-in > *:nth-child(1) {
-  animation-delay: 80ms;
+  animation-delay: 60ms;
 }
 
 .hero-in > *:nth-child(2) {
-  animation-delay: 150ms;
+  animation-delay: 140ms;
 }
 
 .hero-in > *:nth-child(3) {
-  animation-delay: 230ms;
+  animation-delay: 220ms;
 }
 
 .hero-in > *:nth-child(4) {
-  animation-delay: 310ms;
+  animation-delay: 320ms;
 }
 
-.hero-in > *:nth-child(5) {
-  animation-delay: 390ms;
+.hero-photo {
+  animation: hero-photo-in 1s cubic-bezier(0.16, 1, 0.3, 1) 200ms both;
 }
 
 @keyframes hero-in {
   from {
     opacity: 0;
+    transform: translate3d(0, 18px, 0);
   }
   to {
     opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-photo-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-in > * {
+  .hero-in > *,
+  .hero-photo {
     animation: none;
   }
 }

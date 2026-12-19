@@ -1,0 +1,39 @@
+/* Stack scene: drifting grid, the depth gauge. */
+.stack-grid {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 7rem 7rem;
+  opacity: 0.32;
+  mask-image: radial-gradient(80% 70% at 50% 40%, #000 30%, transparent 78%);
+  -webkit-mask-image: radial-gradient(80% 70% at 50% 40%, #000 30%, transparent 78%);
+}
+
+.stack-gauge li {
+  color: var(--muted-foreground);
+}
+
+.stack-gauge .bar {
+  display: block;
+  width: 1.5rem;
+  height: 1px;
+  background: var(--border);
+  transition:
+    width 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stack-gauge li.is-active {
+  color: var(--foreground);
+}
+
+.stack-gauge li.is-active .bar {
+  width: 3.5rem;
+  background: var(--primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-gauge .bar {
+    transition: none;
+  }
+}
