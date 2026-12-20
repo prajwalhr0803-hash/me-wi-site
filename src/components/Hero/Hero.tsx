@@ -7,23 +7,26 @@ export function Hero() {
   return (
     <section id="top" aria-label="Introduction" className="relative flex min-h-svh flex-col">
       <div className="shell pt-5">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-border pb-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1.5 border-b border-border pb-4">
           <p className="flex items-baseline gap-2.5">
             <span
               aria-hidden="true"
               className="size-1.5 translate-y-[-0.15em] bg-primary"
             />
-            <span className="font-serif text-[1.0625rem] leading-none tracking-[-0.01em]">
+            <span className="font-serif text-[1.25rem] leading-none tracking-[-0.01em]">
               {HERO.name}
             </span>
           </p>
-          <p className="eyebrow hidden text-muted-foreground sm:block">Portfolio · {HERO.year}</p>
-          <p className="eyebrow flex items-center gap-2 text-muted-foreground">
-            <LocalTime />
-            <span aria-hidden="true" className="text-muted-foreground/60">
+          <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 font-mono text-[0.6875rem] tracking-[0.08em] text-muted-foreground uppercase [text-box:trim-both_cap_alphabetic]">
+            <span>Portfolio · {HERO.year}</span>
+            <span aria-hidden="true" className="text-muted-foreground/50">
               /
             </span>
-            {HERO.place}
+            <LocalTime />
+            <span aria-hidden="true" className="text-muted-foreground/50">
+              /
+            </span>
+            <span>{HERO.place}</span>
           </p>
         </div>
       </div>

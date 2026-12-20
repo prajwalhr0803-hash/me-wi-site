@@ -42,7 +42,7 @@ export function StatusRail() {
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-secondary/90 backdrop-blur-md">
       <div className="shell flex h-10 items-center justify-between gap-4">
-        <span className="eyebrow flex items-center gap-2 text-muted-foreground">
+        <span className="flex items-center gap-2 font-mono text-xs tracking-[0.1em] text-muted-foreground uppercase [text-box:trim-both_cap_alphabetic]">
           <span aria-hidden="true" className="size-1.5 rounded-full bg-primary" />
           Open to new roles
         </span>
@@ -55,10 +55,10 @@ export function StatusRail() {
                 key={id}
                 href={`#${id}`}
                 aria-current={current ? "true" : undefined}
-                className={`group flex min-h-6 items-center gap-1.5 px-1.5 text-xs font-semibold tracking-[0.1em] uppercase transition-colors ${
+                className={`group flex min-h-6 items-center gap-1.5 px-1.5 text-xs tracking-[0.08em] uppercase transition-colors [text-box:trim-both_cap_alphabetic] ${
                   current
-                    ? "text-primary"
-                    : "text-foreground hover:text-primary"
+                    ? "font-semibold text-primary"
+                    : "font-medium text-foreground hover:text-primary"
                 }`}
               >
                 <span
