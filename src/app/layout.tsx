@@ -9,7 +9,7 @@ import { StatusRail } from "@/components/StatusRail/StatusRail";
 export const metadata: Metadata = {
   title: "Prajwal H Rao | Full-Stack Developer",
   description:
-    "Full-stack developer in Bengaluru: React and TypeScript interfaces, Node, Express and Flask services, and practical AI agents.",
+    "Full-stack developer in Bengaluru: React and TypeScript interfaces, Node, Express and Flask services, AWS, system design, and practical AI agents.",
 };
 
 export const viewport: Viewport = {

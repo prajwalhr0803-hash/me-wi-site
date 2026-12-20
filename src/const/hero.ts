@@ -5,5 +5,5 @@ export const HERO = {
   year: "2026",
   availability: "Open to new roles",
   intro:
-    "React and TypeScript on the front; Node, Express and Flask behind it; agents and applied AI alongside. Shipping production software at Maplelabs since 2025.",
+    "React and TypeScript on the front; Node, Express and Flask behind it; AWS underneath; agents and applied AI alongside. System design from the screen to the deploy, shipping production software at Maplelabs since 2025.",
 } as const;
