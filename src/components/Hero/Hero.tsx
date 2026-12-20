@@ -67,9 +67,8 @@ export function Hero() {
             className="block aspect-[3/4] w-full object-cover object-top mix-blend-multiply contrast-[1.02] saturate-[0.92]"
             src="/logo.png"
           />
-          <figcaption className="data mt-2 flex items-baseline justify-between gap-2 border-t border-border pt-2 text-muted-foreground uppercase">
-            <span>Bengaluru · {HERO.year}</span>
-            <span>P.H.R</span>
+          <figcaption className="data mt-2 border-t border-border pt-2 text-muted-foreground uppercase">
+            Bengaluru · {HERO.year}
           </figcaption>
         </figure>
       </div>
