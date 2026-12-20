@@ -41,7 +41,7 @@ export function StatusRail() {
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background/85 backdrop-blur-md">
-      <div className="shell flex h-9 items-center justify-between gap-4 font-mono text-[0.625rem] tracking-[0.14em] uppercase">
+      <div className="shell flex h-9 items-center justify-between gap-4 font-mono text-xs tracking-[0.14em] uppercase">
         <span className="flex items-center gap-2 text-muted-foreground">
           <span aria-hidden="true" className="size-1.5 rounded-full bg-primary" />
           Open to new roles

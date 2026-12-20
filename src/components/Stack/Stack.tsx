@@ -80,7 +80,9 @@ function StackStage() {
         <div className="relative shell flex items-baseline justify-between gap-6 pt-5">
           <p className="eyebrow text-primary">02 / The stack</p>
           <p className="eyebrow text-muted-foreground">
-            <span ref={readoutRef}>01 / 04 · Interface</span>
+            <span ref={readoutRef} className="tabular-nums">
+              01 / 04 · Interface
+            </span>
           </p>
         </div>
       </div>
@@ -103,7 +105,7 @@ function StackStage() {
               </p>
               <h2
                 id={`stack-${i}`}
-                className="mt-5 font-serif text-[clamp(3.4rem,10.5vw,9.5rem)] leading-[0.88] font-normal tracking-[-0.02em]"
+                className="mt-5 font-serif text-[clamp(3.4rem,10.5vw,9.5rem)] leading-[0.9] font-normal tracking-[-0.02em]"
               >
                 <span
                   ref={(el) => {
@@ -131,7 +133,7 @@ function StackStage() {
                     <li key={tool}>
                       <Badge
                         variant="outline"
-                        className="h-auto rounded-full border-transparent bg-black px-2.5 py-1 font-mono text-[0.625rem] leading-none tracking-[0.06em] text-white uppercase"
+                        className="h-auto rounded-full border-transparent bg-black px-2.5 py-1 font-mono text-xs leading-none tracking-[0.06em] text-white uppercase"
                       >
                         {tool}
                       </Badge>
@@ -151,7 +153,7 @@ function StackStage() {
       >
         {STACK_LAYERS.map((layer) => (
           <li key={layer.name} className="flex items-center justify-end gap-3">
-            <span className="font-mono text-[0.625rem] tracking-[0.16em] uppercase">
+            <span className="font-mono text-xs tracking-[0.16em] uppercase">
               {layer.name}
             </span>
             <span className="bar" />
@@ -165,7 +167,7 @@ function StackStage() {
 export function Stack() {
   return (
     <ScrollScene id="stack" aria-label="The stack, layer by layer" length={3.4}>
-      <ScrollSceneStage className="ground-ink">
+      <ScrollSceneStage className="ground-sheet">
         <StackStage />
       </ScrollSceneStage>
     </ScrollScene>

@@ -93,7 +93,7 @@ function WorkReel() {
             className="w-[clamp(19rem,40vw,34rem)] shrink-0 origin-bottom"
           >
             <article className="flex h-full min-h-[23rem] flex-col rounded-[2px] border border-border bg-card p-6 md:p-7">
-              <div className="flex items-baseline justify-between gap-4 font-mono text-[0.625rem] tracking-[0.04em] uppercase">
+              <div className="flex items-baseline justify-between gap-4 font-mono text-xs tracking-[0.04em] uppercase">
                 <span className="whitespace-nowrap text-primary">
                   {String(i + 1).padStart(2, "0")} / {project.category}
                 </span>
@@ -109,7 +109,7 @@ function WorkReel() {
                 {project.highlights.join(" ")}
               </p>
               <div className="mt-auto flex items-end justify-between gap-5 pt-6">
-                <p className="text-[0.6875rem] leading-[1.6] text-muted-foreground">
+                <p className="text-xs leading-[1.6] text-muted-foreground">
                   {project.technologies.join(" · ")}
                 </p>
                 <ProjectMark kind={project.mark} className="w-16 shrink-0 text-muted-foreground" />

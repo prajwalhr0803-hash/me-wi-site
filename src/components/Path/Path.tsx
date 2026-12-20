@@ -36,7 +36,7 @@ const LEGS: DrawPathLeg[] = [
 export function Path() {
   return (
     <ScrollScene id="path" aria-label="Education and experience, in order" length={2.6}>
-      <ScrollSceneStage className="ground-ink flex flex-col">
+      <ScrollSceneStage className="ground-sheet flex flex-col">
         <div className="shell pt-5">
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
             <p className="eyebrow text-primary">04 / The path</p>

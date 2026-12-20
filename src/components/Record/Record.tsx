@@ -43,7 +43,7 @@ export function Record() {
               />
               <Button
                 nativeButton={false}
-                className="h-10 rounded-[2px] bg-foreground px-4 text-[0.6875rem] font-semibold tracking-[0.14em] text-background uppercase hover:bg-primary hover:text-primary-foreground"
+                className="h-10 rounded-[2px] bg-foreground px-4 text-xs font-semibold tracking-[0.14em] text-background uppercase hover:bg-primary hover:text-primary-foreground"
                 render={<a href="/Prajwal_H_Rao_Resume.pdf" download />}
               >
                 <Download data-icon="inline-start" />
@@ -83,7 +83,7 @@ export function Record() {
                     <p className="mt-0.5 text-sm text-muted-foreground">
                       {job.company} · {job.location}
                     </p>
-                    <p className="mt-3 max-w-[46rem] text-sm leading-relaxed text-pretty">
+                    <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-pretty">
                       {job.summary} {job.highlights.join(" ")}
                     </p>
                   </div>
@@ -113,7 +113,7 @@ export function Record() {
                   <p className="mt-0.5 text-sm text-muted-foreground">
                     Independent build · Python, LLMs, RL, ContainerLab
                   </p>
-                  <p className="mt-3 max-w-[46rem] text-sm leading-relaxed text-pretty">
+                  <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-pretty">
                     An agentic training loop that parses a broken network, generates a fix, deploys
                     it, scores the result, and exports the run as SFT/RLHF data.
                   </p>

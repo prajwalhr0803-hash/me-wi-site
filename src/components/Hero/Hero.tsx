@@ -8,11 +8,11 @@ export function Hero() {
     <section id="top" aria-label="Introduction" className="relative flex min-h-svh flex-col">
       <div className="shell pt-5">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-border pb-4">
-          <p className="text-xs font-semibold tracking-[0.16em] uppercase">{HERO.name}</p>
+          <p className="eyebrow">{HERO.name}</p>
           <p className="eyebrow hidden text-muted-foreground sm:block">Portfolio · {HERO.year}</p>
           <p className="eyebrow flex items-center gap-2 text-muted-foreground">
             <LocalTime />
-            <span aria-hidden="true" className="text-border">
+            <span aria-hidden="true" className="text-muted-foreground/60">
               /
             </span>
             {HERO.place}
@@ -22,18 +22,18 @@ export function Hero() {
 
       <div className="shell grid flex-1 items-end gap-x-10 gap-y-12 pt-12 pb-14 md:grid-cols-[minmax(0,1fr)_auto]">
         <div className="hero-in flex max-w-[58rem] flex-col items-start gap-7">
-          <p className="flex items-center gap-3 text-[0.6875rem] font-semibold tracking-[0.16em] text-primary uppercase">
+          <p className="eyebrow flex items-center gap-3 text-primary">
             <span aria-hidden="true" className="h-px w-8 bg-primary" />
             {HERO.role}
           </p>
-          <h1 className="max-w-[14ch] font-serif text-[clamp(3rem,8vw,7.2rem)] leading-[0.92] font-normal tracking-[-0.02em] text-balance">
+          <h1 className="max-w-[14ch] font-serif text-[clamp(3rem,8vw,7.2rem)] leading-[0.95] font-normal tracking-[-0.02em] text-balance">
             I build software from interface to infrastructure.
           </h1>
-          <p className="max-w-[38rem] text-[clamp(1rem,1.3vw,1.15rem)] leading-[1.6] text-pretty text-muted-foreground">
+          <p className="max-w-[62ch] text-[clamp(1rem,1.3vw,1.15rem)] leading-[1.6] text-pretty text-muted-foreground">
             {HERO.intro}
           </p>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
-            <a href="#stack" className="group inline-flex items-center gap-3 text-[0.6875rem] font-semibold tracking-[0.16em] uppercase">
+            <a href="#stack" className="group eyebrow inline-flex items-center gap-3">
               <span
                 aria-hidden="true"
                 className="inline-block h-px w-10 bg-primary transition-[width] duration-300 group-hover:w-14"
