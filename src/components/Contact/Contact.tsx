@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/const/contact";
+import { CONTACT_EMAIL, CONTACT_MAILTO, GITHUB_URL, LINKEDIN_URL } from "@/const/contact";
 import { GithubIcon, LinkedinIcon } from "@/components/SocialIcons/SocialIcons";
 
 export function Contact() {
@@ -16,7 +16,7 @@ export function Contact() {
         </h2>
 
         <a
-          href={`mailto:${CONTACT_EMAIL}`}
+          href={CONTACT_MAILTO}
           className="group mt-12 flex max-w-full items-center gap-4 border-b border-border pb-4 font-mono text-[clamp(0.95rem,2.4vw,1.9rem)] tracking-[-0.02em] break-all transition-colors duration-200 hover:border-primary hover:text-primary"
         >
           {CONTACT_EMAIL}
