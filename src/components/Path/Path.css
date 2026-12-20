@@ -1,4 +1,18 @@
-/* The drawn path: keep the caption from jumping as it changes. */
-[data-slot="draw-path"] > div[aria-live="polite"] {
-  min-height: 3.5rem;
+/* Timeline nodes. The rail's fill is written by the scroll loop; only the
+   dot's state changes, and only when it flips. */
+.path-dot {
+  transition:
+    background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.path-dot.is-lit {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .path-dot {
+    transition: none;
+  }
 }

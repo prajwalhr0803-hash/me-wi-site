@@ -1,63 +1,106 @@
 "use client";
 
-// The path here, inked by the scroll: four legs from the classroom to the
-// agent build, a rider on the active leg, a stop counter that tracks it.
-import { ScrollScene, ScrollSceneStage } from "@/components/ui/scroll-scene";
-import { DrawPath, type DrawPathLeg } from "@/components/ui/draw-path";
+// The chronology as a vertical timeline. The rail inks itself down the list
+// and each stop lights as the reading line reaches it; all steps stay on the
+// page, readable without JavaScript.
+import { useRef } from "react";
+import { useScrollFrame } from "@/hooks/use-scroll-frame";
+import { PATH_STOPS } from "@/const/path";
 import "./Path.css";
 
-const LEGS: DrawPathLeg[] = [
-  {
-    d: "M60 480 C 160 470, 240 500, 340 450",
-    title: "B.E. Information Science",
-    body: "Acharya Institute of Technology · 2021–2025 · GPA 8.6 / 10",
-    value: 1,
-  },
-  {
-    d: "M340 450 C 420 415, 470 470, 560 420",
-    title: "Software Engineering Intern",
-    body: "Maplelabs Solutions · Jun–Oct 2025 · analytics dashboard, geospatial SaaS",
-    value: 1,
-  },
-  {
-    d: "M560 420 C 660 360, 700 430, 830 330",
-    title: "Associate Software Engineer",
-    body: "Maplelabs Solutions · Nov 2025–now · mortgage platform, 10+ features",
-    value: 1,
-  },
-  {
-    d: "M830 330 C 950 250, 1000 250, 1120 130",
-    title: "GEM Network Gym",
-    body: "Independent · 2026–now · LLM + RL for network troubleshooting",
-    value: 1,
-  },
-];
-
 export function Path() {
+  const dotRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const fillRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const litRef = useRef<boolean[]>([]);
+
+  useScrollFrame(() => {
+    const dots = dotRefs.current;
+    // Read every rect first, then write.
+    const rects = dots.map((dot) => dot?.getBoundingClientRect() ?? null);
+    const vh = window.innerHeight;
+    const front = vh * 0.5; // the reading line
+    if (rects.every((rect) => !rect || rect.bottom < 0 || rect.top > vh)) return;
+
+    rects.forEach((rect, i) => {
+      if (!rect) return;
+      const lit = rect.top <= front;
+      if (lit !== litRef.current[i]) {
+        litRef.current[i] = lit;
+        dots[i]?.classList.toggle("is-lit", lit);
+      }
+      const fill = fillRefs.current[i];
+      if (!fill) return;
+      const next = rects[i + 1];
+      const k = next
+        ? Math.min(1, Math.max(0, (front - rect.top) / Math.max(1, next.top - rect.top)))
+        : lit
+          ? 1
+          : 0;
+      fill.style.transform = `scaleY(${k.toFixed(4)})`;
+    });
+  });
+
   return (
-    <ScrollScene id="path" aria-label="Education and experience, in order" length={2.6}>
-      <ScrollSceneStage className="ground-sheet flex flex-col">
-        <div className="shell pt-5">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-            <p className="eyebrow text-primary">04 / The path</p>
-            <p className="eyebrow text-muted-foreground">2021 → now · 04 stops</p>
-          </div>
-          <h2 className="mt-10 max-w-[20ch] font-serif text-[clamp(2.2rem,4.8vw,4.2rem)] leading-[1] font-normal tracking-[-0.02em] text-balance">
-            Every stop taught the next layer.
-          </h2>
+    <section id="path" className="ground-sheet relative py-24 md:py-32">
+      <div className="shell">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-border pb-4">
+          <p className="eyebrow text-primary">04 / The path</p>
+          <p className="eyebrow text-muted-foreground">2021 → now · 04 stops</p>
         </div>
-        <div className="shell mt-4 flex min-h-0 flex-1 items-center pb-10">
-          <DrawPath
-            legs={LEGS}
-            viewBox="0 0 1200 600"
-            window={[0.05, 0.92]}
-            label="The path from Acharya Institute through Maplelabs to the GEM Network Gym, drawn in four legs."
-            valueFormat={(value) => `Stops reached ${String(value).padStart(2, "0")} / 04`}
-            svgClassName="max-h-[52svh]"
-            className="w-full [&_h3]:font-serif [&_h3]:text-xl [&_h3]:font-normal [&_h3+p]:text-sm [&_h3+p]:text-muted-foreground [&_svg>g:last-child]:text-primary"
-          />
-        </div>
-      </ScrollSceneStage>
-    </ScrollScene>
+
+        <h2 className="mt-12 max-w-[20ch] font-serif text-[clamp(2.2rem,4.8vw,4.2rem)] leading-[1] font-normal tracking-[-0.02em] text-balance">
+          Every stop taught the next layer.
+        </h2>
+
+        <ol className="path-list mt-14 max-w-[58rem] md:mt-16">
+          {PATH_STOPS.map((stop, i) => (
+            <li
+              key={stop.title}
+              className="grid grid-cols-[1.25rem_minmax(0,1fr)] gap-x-5 md:grid-cols-[8rem_1.25rem_minmax(0,1fr)] md:gap-x-8"
+            >
+              <div className="relative col-start-1 row-span-2 row-start-1 flex justify-center md:col-start-2 md:row-span-1">
+                {i < PATH_STOPS.length - 1 && (
+                  <>
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-[10px] bottom-0 w-px bg-border"
+                    />
+                    <span
+                      aria-hidden="true"
+                      ref={(el) => {
+                        fillRefs.current[i] = el;
+                      }}
+                      className="absolute top-[10px] bottom-0 w-px origin-top bg-primary"
+                      style={{ transform: "scaleY(0)" }}
+                    />
+                  </>
+                )}
+                <span
+                  aria-hidden="true"
+                  ref={(el) => {
+                    dotRefs.current[i] = el;
+                  }}
+                  className="path-dot relative mt-1 size-2.5 rounded-full border border-foreground/50 bg-background"
+                />
+              </div>
+
+              <p className="data col-start-2 pt-0.5 text-muted-foreground uppercase md:col-start-1 md:row-start-1 md:pt-1.5 md:text-right">
+                {stop.period}
+              </p>
+
+              <div className="col-start-2 row-start-2 pb-14 md:col-start-3 md:row-start-1 md:pb-16">
+                <h3 className="font-serif text-[clamp(1.4rem,2.2vw,1.85rem)] leading-[1.12] font-normal tracking-[-0.01em]">
+                  {stop.title}
+                </h3>
+                <p className="mt-1.5 text-sm font-medium text-primary">{stop.org}</p>
+                <p className="mt-3 max-w-[58ch] leading-relaxed text-pretty text-muted-foreground">
+                  {stop.body}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
   );
 }
