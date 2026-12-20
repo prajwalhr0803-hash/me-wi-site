@@ -131,7 +131,7 @@ function StackStage() {
                     <li key={tool}>
                       <Badge
                         variant="outline"
-                        className="h-auto rounded-[2px] border-transparent bg-black px-2 py-1 font-mono text-[0.625rem] leading-none tracking-[0.06em] text-white uppercase"
+                        className="h-auto rounded-full border-transparent bg-black px-2.5 py-1 font-mono text-[0.625rem] leading-none tracking-[0.06em] text-white uppercase"
                       >
                         {tool}
                       </Badge>
