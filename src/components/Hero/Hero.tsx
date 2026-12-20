@@ -7,8 +7,16 @@ export function Hero() {
   return (
     <section id="top" aria-label="Introduction" className="relative flex min-h-svh flex-col">
       <div className="shell pt-5">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-border pb-4">
-          <p className="eyebrow">{HERO.name}</p>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-border pb-4">
+          <p className="flex items-baseline gap-2.5">
+            <span
+              aria-hidden="true"
+              className="size-1.5 translate-y-[-0.15em] bg-primary"
+            />
+            <span className="font-serif text-[1.0625rem] leading-none tracking-[-0.01em]">
+              {HERO.name}
+            </span>
+          </p>
           <p className="eyebrow hidden text-muted-foreground sm:block">Portfolio · {HERO.year}</p>
           <p className="eyebrow flex items-center gap-2 text-muted-foreground">
             <LocalTime />
@@ -27,7 +35,7 @@ export function Hero() {
             {HERO.role}
           </p>
           <h1 className="max-w-[14ch] font-serif text-[clamp(3rem,8vw,7.2rem)] leading-[0.95] font-normal tracking-[-0.02em] text-balance">
-            I build software from interface to infrastructure.
+            I build software from <em>interface</em> to infrastructure.
           </h1>
           <p className="max-w-[62ch] text-[clamp(1rem,1.3vw,1.15rem)] leading-[1.6] text-pretty text-muted-foreground">
             {HERO.intro}
