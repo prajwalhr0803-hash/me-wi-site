@@ -62,10 +62,18 @@ export function EmailLine() {
       {toast && (
         <div
           role="status"
-          className="fixed right-4 bottom-16 z-[60] max-w-[min(26rem,calc(100vw-2rem))] rounded-[2px] border border-border bg-foreground px-4 py-3 text-sm text-background shadow-[0_20px_50px_-20px_rgb(36_27_18/0.6)] motion-safe:animate-[toast-in_0.45s_cubic-bezier(0.16,1,0.3,1)]"
+          className="fixed right-4 bottom-16 z-[60] max-w-[min(26rem,calc(100vw-2rem))] rounded-[2px] bg-success px-4 py-3 text-success-foreground shadow-[0_20px_50px_-20px_rgb(36_27_18/0.55)] motion-safe:animate-[toast-in_0.45s_cubic-bezier(0.16,1,0.3,1)]"
         >
-          <span aria-hidden="true" className="mr-2 inline-block size-1.5 rounded-full bg-primary align-middle" />
-          Email copied — would love to get in touch with you soon!!
+          <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.1em] uppercase">
+            <span
+              aria-hidden="true"
+              className="size-1.5 rounded-full bg-success-indicator"
+            />
+            Email copied
+          </p>
+          <p className="mt-1.5 font-serif text-[0.9375rem] italic leading-snug text-success-muted text-pretty">
+            Would love to get in touch with you soon!!
+          </p>
         </div>
       )}
     </>

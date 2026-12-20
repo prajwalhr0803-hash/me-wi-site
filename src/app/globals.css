@@ -63,6 +63,13 @@
   --chart-3: var(--ink-1);
   --chart-4: #a08a67;
   --chart-5: var(--paper-4);
+
+  /* Semantic: success. A warm pine, far from the accent's hue. */
+  --success: #23402c;
+  --success-foreground: #f1f2e4;
+  --success-muted: #ccd6b8;
+  --success-indicator: #a3d07f;
+
   --radius: 0.375rem;
   --sidebar: var(--paper-2);
   --sidebar-foreground: var(--ink-1);
@@ -102,6 +109,10 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-muted: var(--success-muted);
+  --color-success-indicator: var(--success-indicator);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
