@@ -58,7 +58,7 @@ export function StatusRail() {
                 className={`group flex min-h-6 items-center gap-1.5 px-1.5 text-xs font-semibold tracking-[0.1em] uppercase transition-colors ${
                   current
                     ? "text-primary"
-                    : "text-muted-foreground hover:text-foreground"
+                    : "text-foreground hover:text-primary"
                 }`}
               >
                 <span
@@ -66,7 +66,7 @@ export function StatusRail() {
                   className={`size-1.5 border transition-colors ${
                     current
                       ? "border-primary bg-primary"
-                      : "border-muted-foreground/50 group-hover:border-foreground"
+                      : "border-foreground/40 group-hover:border-primary"
                   }`}
                 />
                 {label}
