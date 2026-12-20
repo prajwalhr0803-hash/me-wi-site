@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { CONTACT_EMAIL, CONTACT_MAILTO, GITHUB_URL, LINKEDIN_URL } from "@/const/contact";
 import { GithubIcon, LinkedinIcon } from "@/components/SocialIcons/SocialIcons";
+import { EmailActions } from "@/components/Contact/EmailActions";
 
 export function Contact() {
   return (
@@ -25,6 +26,7 @@ export function Contact() {
             className="size-[0.8em] shrink-0 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
           />
         </a>
+        <EmailActions />
 
         <div className="eyebrow mt-14 flex flex-wrap items-center gap-x-10 gap-y-4 text-muted-foreground">
           <a

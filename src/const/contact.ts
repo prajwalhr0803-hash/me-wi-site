@@ -9,7 +9,7 @@ export const CONTACT_SUBJECT = "Project or role?";
 
 export const CONTACT_DRAFT = `Hi Prajwal,
 
-I'm <your name> from <company>, writing about <a role / a project>.
+I'm [your name] from [company], writing about [a role / a project].
 
 A little context:
 
@@ -17,7 +17,7 @@ Timeline:
 Budget (if a project):
 
 Best,
-<your name>`;
+[your name]`;
 
 export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
   CONTACT_SUBJECT
