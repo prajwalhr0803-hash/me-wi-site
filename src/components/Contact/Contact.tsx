@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
-import { CONTACT_EMAIL, CONTACT_MAILTO, GITHUB_URL, LINKEDIN_URL } from "@/const/contact";
+import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/const/contact";
 import { GithubIcon, LinkedinIcon } from "@/components/SocialIcons/SocialIcons";
-import { EmailActions } from "@/components/Contact/EmailActions";
+import { EmailLine } from "@/components/Contact/EmailLine";
 
 export function Contact() {
   return (
@@ -16,19 +16,7 @@ export function Contact() {
           Have a project or role in mind?
         </h2>
 
-        <div className="mt-12 flex flex-wrap items-baseline gap-x-6 gap-y-3 border-b border-border pb-4">
-          <a
-            href={CONTACT_MAILTO}
-            className="group flex min-w-0 items-center gap-4 font-mono text-[clamp(0.95rem,2.4vw,1.9rem)] tracking-[-0.02em] break-all transition-colors duration-200 hover:text-primary"
-          >
-            {CONTACT_EMAIL}
-            <ArrowUpRight
-              aria-hidden="true"
-              className="size-[0.8em] shrink-0 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-            />
-          </a>
-          <EmailActions />
-        </div>
+        <EmailLine />
 
         <div className="eyebrow mt-14 flex flex-wrap items-center gap-x-10 gap-y-4 text-muted-foreground">
           <a

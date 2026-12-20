@@ -1,0 +1,73 @@
+"use client";
+
+// The address line. The mailto is attempted, but the address is copied first
+// so the click still does something when no mail app is registered; a toast
+// says so.
+import { useRef, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { CONTACT_EMAIL, CONTACT_MAILTO } from "@/const/contact";
+
+async function copyText(text: string) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    // Older browsers: select a hidden field and use the legacy command.
+    const field = document.createElement("textarea");
+    field.value = text;
+    field.setAttribute("readonly", "");
+    field.style.position = "fixed";
+    field.style.opacity = "0";
+    document.body.appendChild(field);
+    field.select();
+    const ok = document.execCommand("copy");
+    field.remove();
+    return ok;
+  }
+}
+
+export function EmailLine() {
+  const [toast, setToast] = useState(false);
+  const toastTimer = useRef<number | null>(null);
+
+  async function copyAddress() {
+    const ok = await copyText(CONTACT_EMAIL);
+    if (!ok) return;
+    setToast(true);
+    if (toastTimer.current) window.clearTimeout(toastTimer.current);
+    toastTimer.current = window.setTimeout(() => setToast(false), 4000);
+  }
+
+  return (
+    <>
+      <div className="mt-12 border-b border-border pb-4">
+        <a
+          href={CONTACT_MAILTO}
+          onClick={async (event) => {
+            event.preventDefault();
+            await copyAddress();
+            // Hand off after the copy, while the page still has focus.
+            window.location.href = CONTACT_MAILTO;
+          }}
+          className="group inline-flex max-w-full items-center gap-4 font-mono text-[clamp(0.95rem,2.4vw,1.9rem)] tracking-[-0.02em] break-all transition-colors duration-200 hover:text-primary"
+        >
+          {CONTACT_EMAIL}
+          <ArrowUpRight
+            aria-hidden="true"
+            className="size-[0.8em] shrink-0 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+          />
+        </a>
+      </div>
+
+      {toast && (
+        <div
+          role="status"
+          className="fixed right-4 bottom-16 z-[60] max-w-[min(26rem,calc(100vw-2rem))] rounded-[2px] border border-border bg-foreground px-4 py-3 text-sm text-background shadow-[0_20px_50px_-20px_rgb(36_27_18/0.6)] motion-safe:animate-[toast-in_0.45s_cubic-bezier(0.16,1,0.3,1)]"
+        >
+          <span aria-hidden="true" className="mr-2 inline-block size-1.5 rounded-full bg-primary align-middle" />
+          Email copied — would love to get in touch with you soon!!
+        </div>
+      )}
+    </>
+  );
+}
