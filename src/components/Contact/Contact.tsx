@@ -16,17 +16,19 @@ export function Contact() {
           Have a project or role in mind?
         </h2>
 
-        <a
-          href={CONTACT_MAILTO}
-          className="group mt-12 flex max-w-full items-center gap-4 border-b border-border pb-4 font-mono text-[clamp(0.95rem,2.4vw,1.9rem)] tracking-[-0.02em] break-all transition-colors duration-200 hover:border-primary hover:text-primary"
-        >
-          {CONTACT_EMAIL}
-          <ArrowUpRight
-            aria-hidden="true"
-            className="size-[0.8em] shrink-0 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-          />
-        </a>
-        <EmailActions />
+        <div className="mt-12 flex flex-wrap items-baseline gap-x-6 gap-y-3 border-b border-border pb-4">
+          <a
+            href={CONTACT_MAILTO}
+            className="group flex min-w-0 items-center gap-4 font-mono text-[clamp(0.95rem,2.4vw,1.9rem)] tracking-[-0.02em] break-all transition-colors duration-200 hover:text-primary"
+          >
+            {CONTACT_EMAIL}
+            <ArrowUpRight
+              aria-hidden="true"
+              className="size-[0.8em] shrink-0 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+            />
+          </a>
+          <EmailActions />
+        </div>
 
         <div className="eyebrow mt-14 flex flex-wrap items-center gap-x-10 gap-y-4 text-muted-foreground">
           <a

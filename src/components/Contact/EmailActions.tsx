@@ -1,12 +1,14 @@
 "use client";
 
-// Fallback for the mailto: not every visitor has a mail app registered, so
-// the address and the draft can also be copied in one click. If the browser
-// denies the clipboard, the text is shown for a manual copy instead.
+// The mailto only opens when a mail app is registered, so the address can
+// also be copied. The action sits at the end of the address's own rule, like
+// a ledger cell, and falls back to a selected field when the clipboard is
+// blocked.
 import { useRef, useState } from "react";
-import { CONTACT_DRAFT, CONTACT_EMAIL } from "@/const/contact";
+import { Copy } from "lucide-react";
+import { CONTACT_EMAIL } from "@/const/contact";
 
-type Copied = "address" | "draft" | null;
+type State = "idle" | "copied" | "manual";
 
 async function copyText(text: string) {
   try {
@@ -28,17 +30,15 @@ async function copyText(text: string) {
 }
 
 export function EmailActions() {
-  const [copied, setCopied] = useState<Copied>(null);
-  const [manual, setManual] = useState<Copied>(null);
+  const [state, setState] = useState<State>("idle");
   const timer = useRef<number | null>(null);
   const field = useRef<HTMLTextAreaElement>(null);
 
-  async function copy(text: string, what: Exclude<Copied, null>) {
-    const ok = await copyText(text);
-    setCopied(ok ? what : null);
-    setManual(ok ? null : what);
+  async function copy() {
+    const ok = await copyText(CONTACT_EMAIL);
+    setState(ok ? "copied" : "manual");
     if (timer.current) window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setCopied(null), 2200);
+    if (ok) timer.current = window.setTimeout(() => setState("idle"), 2200);
     if (!ok) {
       window.setTimeout(() => {
         field.current?.focus();
@@ -47,35 +47,37 @@ export function EmailActions() {
     }
   }
 
-  const action =
-    "text-xs font-semibold tracking-[0.1em] text-muted-foreground uppercase underline decoration-border underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground";
-
   return (
-    <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2">
-      <button type="button" className={action} onClick={() => copy(CONTACT_EMAIL, "address")}>
-        Copy address
-      </button>
-      <button type="button" className={action} onClick={() => copy(CONTACT_DRAFT, "draft")}>
-        Copy draft
+    <>
+      <button
+        type="button"
+        onClick={copy}
+        className="group inline-flex items-baseline gap-2 text-xs font-semibold tracking-[0.1em] text-muted-foreground uppercase transition-colors hover:text-foreground"
+      >
+        <Copy
+          aria-hidden="true"
+          className="size-3.5 self-center transition-colors group-hover:text-primary"
+        />
+        Copy
       </button>
       <span role="status" aria-live="polite" className="data text-primary">
-        {copied === "address" ? "Address copied" : copied === "draft" ? "Draft copied" : ""}
+        {state === "copied" ? "Copied" : ""}
       </span>
-      {manual && (
-        <span className="flex w-full flex-col gap-1.5">
+      {state === "manual" && (
+        <span className="flex basis-full flex-col gap-1.5">
           <span className="data text-muted-foreground uppercase">
-            Clipboard blocked · copy the {manual} by hand
+            Clipboard blocked · copy the address by hand
           </span>
           <textarea
             ref={field}
             readOnly
-            rows={manual === "draft" ? 5 : 1}
-            value={manual === "draft" ? CONTACT_DRAFT : CONTACT_EMAIL}
+            rows={1}
+            value={CONTACT_EMAIL}
             onFocus={(event) => event.currentTarget.select()}
-            className="w-full max-w-[34rem] resize-none border border-border bg-card p-2 font-mono text-xs leading-relaxed text-foreground"
+            className="w-full max-w-[24rem] resize-none border border-border bg-card p-2 font-mono text-xs leading-relaxed text-foreground"
           />
         </span>
       )}
-    </div>
+    </>
   );
 }
