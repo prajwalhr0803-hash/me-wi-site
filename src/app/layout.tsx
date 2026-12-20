@@ -7,9 +7,9 @@ import { RevealObserver } from "@/components/RevealObserver/RevealObserver";
 import { StatusRail } from "@/components/StatusRail/StatusRail";
 
 export const metadata: Metadata = {
-  title: "Prajwal H Rao | Software Engineer",
+  title: "Prajwal H Rao | Full-Stack Developer",
   description:
-    "Software engineer in Bengaluru building thoughtful interfaces, backend services, cloud tooling, and practical AI agents.",
+    "Full-stack developer in Bengaluru: React and TypeScript interfaces, Node, Express and Flask services, and practical AI agents.",
 };
 
 export const viewport: Viewport = {
