@@ -104,7 +104,7 @@ export function Hero() {
           <span aria-hidden="true" className="text-primary">
             ·
           </span>
-          <span>AWS Certified Developer Associate</span>
+          <span>10+ production features shipped</span>
           <span aria-hidden="true" className="text-primary">
             ·
           </span>

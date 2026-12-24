@@ -37,6 +37,6 @@ export const STACK_LAYERS: StackLayer[] = [
     name: "Delivery",
     tools: ["AWS", "Docker", "Kubernetes", "Terraform", "GitHub Actions", "Linux"],
     line: "Getting it to people and keeping it there: containers, pipelines, cloud resources, and one more deploy.",
-    proof: "AWS Certified Developer Associate. Terraform and Kubernetes on the toolkit, Linux on the machine.",
+    proof: "Terraform and Kubernetes on the toolkit, Linux on the machine.",
   },
 ];

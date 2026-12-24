@@ -8,7 +8,6 @@ import {
 } from "@prajwalraopersonal/my-ui/ui/accordion";
 import { PixelCat } from "@/components/PixelCat/PixelCat";
 import { CERTIFICATIONS } from "@/const/education";
-import { GITHUB_URL, LINKEDIN_URL } from "@/const/contact";
 
 export function Record() {
   return (
@@ -38,7 +37,7 @@ export function Record() {
               integrations, and backend workflows that are straightforward to maintain.
             </p>
             <p className="max-w-[34rem] leading-relaxed text-muted-foreground">
-              Outside client work I am developing a Python agent framework that connects local
+              At Maplelabs I am developing a Python agent framework that connects local
               language models to tools, runs them in a simulated environment, and records the
               results. The focus is practical model integration and reliable agent behavior.
             </p>
@@ -54,10 +53,10 @@ export function Record() {
                 </p>
               </div>
               <div>
-                <dt className="sr-only">AWS certification</dt>
-                <dd className="font-serif text-3xl leading-none">AWS</dd>
+                <dt className="sr-only">REST APIs integrated in production</dt>
+                <dd className="font-serif text-3xl leading-none">15+</dd>
                 <p className="data mt-2 text-muted-foreground uppercase">
-                  Developer Associate, DVA-C02
+                  REST APIs integrated
                 </p>
               </div>
               <div>
@@ -76,30 +75,12 @@ export function Record() {
                 />
                 <Button
                   nativeButton={false}
-                  className="h-10 rounded-[2px] bg-foreground px-4 text-xs font-semibold tracking-[0.14em] text-background uppercase hover:bg-primary hover:text-primary-foreground"
+                  className="h-10 rounded-full bg-foreground px-5 text-xs font-semibold tracking-[0.14em] text-background uppercase hover:bg-primary hover:text-primary-foreground"
                   render={<a href="/Prajwal_H_Rao_Resume.pdf" download />}
                 >
                   <Download data-icon="inline-start" />
                   Resume, PDF
                 </Button>
-              </div>
-              <div className="data flex flex-wrap gap-x-6 gap-y-1 text-muted-foreground uppercase">
-                <a
-                  href={GITHUB_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="underline decoration-border underline-offset-4 hover:text-primary hover:decoration-primary"
-                >
-                  GitHub
-                </a>
-                <a
-                  href={LINKEDIN_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="underline decoration-border underline-offset-4 hover:text-primary hover:decoration-primary"
-                >
-                  LinkedIn
-                </a>
               </div>
             </div>
             <Accordion className="border-y border-border" defaultValue={[]}>
@@ -107,7 +88,7 @@ export function Record() {
                 <AccordionTrigger className="items-baseline py-5 hover:no-underline">
                   <span className="eyebrow text-muted-foreground">Certifications</span>
                   <span className="data mr-4 ml-auto text-muted-foreground uppercase">
-                    04 items
+                    03 items
                   </span>
                 </AccordionTrigger>
                 <AccordionContent>

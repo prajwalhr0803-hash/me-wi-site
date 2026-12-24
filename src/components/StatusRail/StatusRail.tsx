@@ -14,18 +14,11 @@ import "./StatusRail.css";
 export function StatusRail() {
   const pillRef = useRef<HTMLDivElement>(null);
   const catRef = useRef<HTMLSpanElement>(null);
-  const barRef = useRef<HTMLSpanElement>(null);
-  const pctRef = useRef<HTMLSpanElement>(null);
   const [active, setActive] = useState("top");
 
   useScrollFrame(() => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-    if (barRef.current) barRef.current.style.transform = `scaleX(${p.toFixed(4)})`;
-    if (pctRef.current) {
-      const next = `${String(Math.round(p * 100)).padStart(2, "0")}%`;
-      if (pctRef.current.textContent !== next) pctRef.current.textContent = next;
-    }
     const pill = pillRef.current;
     const cat = catRef.current;
     if (pill && cat) {
@@ -72,10 +65,10 @@ export function StatusRail() {
 
         <span className="flex items-center gap-2 px-2.5 font-mono text-[11px] tracking-[0.08em] whitespace-nowrap uppercase">
           <span aria-hidden="true" className="size-1.5 rounded-full bg-[#7d8cff]" />
-          <span className="max-sm:hidden">Open to roles</span>
+          <span>Open to roles</span>
         </span>
 
-        <span aria-hidden="true" className="h-4 w-px bg-background/20" />
+        <span aria-hidden="true" className="hidden h-4 w-px bg-background/20 md:block" />
 
         <nav aria-label="Sections" className="hidden items-center gap-0.5 md:flex">
           {SECTIONS.map(({ id, label }) => {
@@ -96,24 +89,6 @@ export function StatusRail() {
             );
           })}
         </nav>
-
-        <span aria-hidden="true" className="hidden h-4 w-px bg-background/20 md:block" />
-
-        <span className="flex items-center gap-2.5 px-2.5">
-          <span
-            ref={pctRef}
-            className="w-9 text-right font-mono text-[11px] tabular-nums"
-          >
-            00%
-          </span>
-          <span aria-hidden="true" className="relative block h-[3px] w-12 overflow-hidden rounded-full bg-background/20 sm:w-20">
-            <span
-              ref={barRef}
-              className="absolute inset-0 origin-left bg-[#7d8cff]"
-              style={{ transform: "scaleX(0)" }}
-            />
-          </span>
-        </span>
       </div>
     </div>
   );

@@ -28,7 +28,7 @@ export const PATH_STOPS: PathStop[] = [
   {
     period: "Jul 2026 – now",
     title: "GEM Network Gym for LLM fine-tuning",
-    org: "Independent build",
+    org: "Maplelabs Solutions · Bengaluru",
     body: "An agentic LLM + RL training loop that troubleshoots network configurations in ContainerLab, scores each attempt, and exports the runs as SFT/RLHF data.",
   },
 ];
