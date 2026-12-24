@@ -5,7 +5,6 @@ import { Analytics } from "@vercel/analytics/next";
 import { SmoothScroll } from "@/components/SmoothScroll/SmoothScroll";
 import { RevealObserver } from "@/components/RevealObserver/RevealObserver";
 import { StatusRail } from "@/components/StatusRail/StatusRail";
-import { ScrollStateProvider } from "@/components/ui/scroll-state";
 
 export const metadata: Metadata = {
   title: "Prajwal H Rao | Full-Stack Developer",
@@ -26,14 +25,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: "document.documentElement.classList.add('js')",
           }}
         />
-        <ScrollStateProvider>
-          {children}
-          <StatusRail />
-          <SmoothScroll />
-          <RevealObserver />
-          <SpeedInsights />
-          <Analytics />
-        </ScrollStateProvider>
+        {children}
+        <StatusRail />
+        <SmoothScroll />
+        <RevealObserver />
+        <SpeedInsights />
+        <Analytics />
       </body>
     </html>
   );

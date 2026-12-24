@@ -9,28 +9,6 @@
   -webkit-mask-image: radial-gradient(80% 70% at 50% 40%, #000 30%, transparent 78%);
 }
 
-/* Shimmer skeleton shown while the page scrolls programmatically (back to
-   top / bottom nav / selected work) so the rapid stack cross-fades never
-   flash. */
-.stack-skeleton {
-  background: linear-gradient(90deg, var(--paper-2) 25%, var(--paper-3) 50%, var(--paper-2) 75%);
-  background-size: 200% 100%;
-  border-radius: var(--radius);
-  animation: stack-skeleton-shimmer 1.4s ease-in-out infinite;
-}
-
-@keyframes stack-skeleton-shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .stack-skeleton {
-    animation: none;
-    background: var(--paper-2);
-  }
-}
-
 .stack-gauge li {
   color: var(--muted-foreground);
 }
