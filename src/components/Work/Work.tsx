@@ -136,7 +136,7 @@ function WorkReel() {
 export function Work() {
   return (
     <ScrollScene id="work" aria-label="Selected work" length={2.2}>
-      <ScrollSceneStage className="flex flex-col justify-center overflow-clip">
+      <ScrollSceneStage className="flex flex-col justify-center overflow-clip pt-32">
         <WorkReel />
       </ScrollSceneStage>
     </ScrollScene>

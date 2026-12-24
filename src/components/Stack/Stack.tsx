@@ -193,7 +193,7 @@ function StackStage() {
 export function Stack() {
   return (
     <ScrollScene id="stack" aria-label="The stack, layer by layer" length={3.4}>
-      <ScrollSceneStage className="ground-night pb-24">
+      <ScrollSceneStage className="ground-night pb-48">
         <StackStage />
       </ScrollSceneStage>
     </ScrollScene>
