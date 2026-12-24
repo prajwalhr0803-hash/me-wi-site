@@ -2,67 +2,97 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Progress } from "@prajwalraopersonal/my-ui/ui/progress";
+import {
+  isProgrammaticScrolling,
+  setProgrammaticScrolling,
+  subscribeProgrammaticScroll,
+} from "@/lib/programmatic-scroll";
 
 /**
- * Full-screen loading mask shown only on the initial page load.
+ * Full-screen loading mask shown on initial page load and during
+ * programmatic scrolls (back-to-top / bottom nav / "see selected work").
  *
  * On refresh the page paints at the top first, then the browser restores
- * scroll position (and Lenis takes over), which flashes the visitor to the
- * top and back to their section — a jittery twitch. This overlay covers the
- * viewport during that window so nothing twitches into view. It hides once
- * scroll position has settled, and never re-appears on client navigations.
+ * scroll position — a jittery twitch. This overlay covers the viewport so
+ * nothing twitches into view. It also appears during client-side scroll
+ * transitions so the stack's pinned section doesn't flash mid-scroll.
  *
  * Notes:
  * - The hide timeout is never cleared in cleanup, so React StrictMode
  *   double-mounting can't prevent the exit from firing.
  * - `window.__lsShown` is lost on refresh (so the mask shows on refresh)
- *   but survives client navigation (so it doesn't re-appear).
- * - `timeoutScheduled` distinguishes StrictMode re-mount (let first mount's
- *   timeout handle exit) from real navigation remount (hide immediately).
- * - The element stays mounted during the fade-out so the exit transition
- *   actually plays instead of disappearing abruptly.
+ *   but survives client navigation (so it doesn't re-appear on nav).
  */
 export function LoadingScreen() {
   const [isVisible, setIsVisible] = useState(true);
   const [isExiting, setIsExiting] = useState(false);
   const [progress, setProgress] = useState(0);
   const timeoutScheduled = useRef(false);
+  const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Timing: progress fills 0→92 over the visible window, then a fade-out.
-  const VISIBLE = 700; // ms the mask stays fully visible while progress fills
-  const FADE = 500; // ms fade-out transition
-  const TOTAL = VISIBLE + FADE; // ~1.2 s on screen
+  const show = () => {
+    if (hideTimer.current) {
+      clearTimeout(hideTimer.current);
+      hideTimer.current = null;
+    }
+    setIsExiting(false);
+    setProgress(0);
+    setIsVisible(true);
+  };
+
+  const hide = () => {
+    setIsExiting(true);
+    hideTimer.current = setTimeout(() => setIsVisible(false), 500);
+  };
 
   useEffect(() => {
+    let iv: ReturnType<typeof setInterval>;
+    let visibleTimer: ReturnType<typeof setTimeout>;
+    let unsub: (() => void) | null = null;
+
     if ((window as any).__lsShown) {
-      // StrictMode second mount: first mount's timeout is already scheduled,
-      // so keep the mask visible and let it exit on its own.
-      // Real navigation remount: timeoutScheduled is false, so hide now.
-      if (!timeoutScheduled.current) {
-        setIsVisible(false);
-      }
-      return;
+      // Not first mount: only subscribe to programmatic scroll events.
+      unsub = subscribeProgrammaticScroll((scrolling) => {
+        if (scrolling) show();
+        else hide();
+      });
+      return () => {
+        unsub && unsub();
+      };
     }
+
+    // First mount: initial load display.
     (window as any).__lsShown = true;
     timeoutScheduled.current = true;
 
     const start = Date.now();
-    // Fill the progress bar 0→92 over the visible window.
-    const iv = setInterval(() => {
+    const VISIBLE = 700; // ms the mask stays fully visible while progress fills
+    const FADE = 500; // ms fade-out transition
+
+    iv = setInterval(() => {
       const elapsed = Date.now() - start;
       setProgress(Math.min(Math.round((elapsed / VISIBLE) * 92), 92));
     }, 30);
 
-    // Fade out after the progress bar completes, then unmount.
-    const t = setTimeout(() => {
+    visibleTimer = setTimeout(() => {
       clearInterval(iv);
       setIsExiting(true);
-      setTimeout(() => setIsVisible(false), FADE);
+      hideTimer.current = setTimeout(() => setIsVisible(false), FADE);
     }, VISIBLE);
 
+    // Also subscribe to programmatic scroll events after initial load.
+    unsub = subscribeProgrammaticScroll((scrolling) => {
+      if (scrolling) {
+        if (visibleTimer) clearTimeout(visibleTimer);
+        clearInterval(iv);
+        show();
+      } else {
+        hide();
+      }
+    });
+
     return () => {
-      // Don't clear the timeout: StrictMode cleanup would prevent exit.
-      // Don't hide: StrictMode remount needs to stay visible.
+      unsub && unsub();
     };
   }, []);
 
