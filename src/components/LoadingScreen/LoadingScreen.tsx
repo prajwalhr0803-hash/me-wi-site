@@ -47,13 +47,13 @@ export function LoadingScreen() {
       setProgress(p);
     }, 70);
 
-    // 2000 ms so the mask is clearly visible on load and long enough for
-    // scroll restoration + Lenis to settle before it fades out.
+    // 1600 ms so the mask is visible on load and long enough for scroll
+    // restoration + Lenis to settle before it fades out.
     const t = setTimeout(() => {
       clearInterval(iv);
       setIsExiting(true);
       setTimeout(() => setIsVisible(false), 1000);
-    }, 2000);
+    }, 1600);
 
     return () => {
       // Don't clear the timeout: StrictMode cleanup would prevent exit.
