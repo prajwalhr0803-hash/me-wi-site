@@ -19,6 +19,7 @@ import { Progress } from "@prajwalraopersonal/my-ui/ui/progress";
  */
 export function LoadingScreen() {
   const [isLoading, setIsLoading] = useState(true);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     if ((window as any).__lsShown) {
@@ -27,9 +28,18 @@ export function LoadingScreen() {
     }
     (window as any).__lsShown = true;
 
+    let p = 0;
+    const iv = setInterval(() => {
+      p = Math.min(p + 4, 92);
+      setProgress(p);
+    }, 70);
+
+    // 1400 ms so the mask is visible on load and long enough for scroll
+    // restoration + Lenis to settle before it fades out.
     const t = setTimeout(() => {
+      clearInterval(iv);
       setIsLoading(false);
-    }, 900);
+    }, 1400);
 
     return () => {
       // Intentionally do NOT clear the hide timeout: StrictMode cleanup
@@ -44,7 +54,7 @@ export function LoadingScreen() {
       className="fixed inset-0 z-[100] bg-background flex flex-col items-center justify-center gap-4 transition-opacity duration-700 ease-out"
       aria-hidden="true"
     >
-      <Progress value={60} className="w-[20rem] h-1" />
+      <Progress value={progress} className="w-[20rem] h-1" />
       <span className="text-muted-foreground text-xs tracking-[0.16em] uppercase">
         Loading
       </span>
