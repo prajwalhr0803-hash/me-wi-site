@@ -7,6 +7,8 @@ import Lenis from "lenis";
 import { onScrollFrame } from "@/hooks/use-scroll-frame";
 import { setProgrammaticScrolling } from "@/lib/programmatic-scroll";
 
+const PROGRAMMATIC_SCROLL_DURATION = 0.8;
+
 export function SmoothScroll() {
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -28,13 +30,15 @@ export function SmoothScroll() {
       // because Lenis may not fire scroll events during programmatic scrollTo,
       // which previously left the flag stuck and the stack frozen at Delivery).
       setProgrammaticScrolling(true);
-      lenis.scrollTo(target as HTMLElement, { duration: 1.4 });
+      lenis.scrollTo(target as HTMLElement, {
+        duration: PROGRAMMATIC_SCROLL_DURATION,
+      });
       setTimeout(() => {
         setProgrammaticScrolling(false);
         // Tell the stack to reset its readout/gauge so it re-syncs on
         // the next user scroll instead of showing a stale layer.
         window.dispatchEvent(new Event("stack-resync"));
-      }, 1400);
+      }, PROGRAMMATIC_SCROLL_DURATION * 1000);
     };
     document.addEventListener("click", onClick);
 
