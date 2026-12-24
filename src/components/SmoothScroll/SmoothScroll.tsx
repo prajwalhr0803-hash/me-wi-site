@@ -34,7 +34,7 @@ export function SmoothScroll() {
         // Tell the stack to reset its readout/gauge so it re-syncs on
         // the next user scroll instead of showing a stale layer.
         window.dispatchEvent(new Event("stack-resync"));
-      }, 900);
+      }, 1400);
     };
     document.addEventListener("click", onClick);
 
