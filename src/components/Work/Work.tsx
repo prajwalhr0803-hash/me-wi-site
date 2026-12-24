@@ -21,6 +21,8 @@ function WorkReel() {
   const barRef = useRef<HTMLSpanElement>(null);
 
   useScrollProgress((progress) => {
+    if (window.innerWidth < 768 || window.innerHeight <= 740) return;
+
     const track = trackRef.current;
     if (!track) return;
     const vw = window.innerWidth;
@@ -135,8 +137,13 @@ function WorkReel() {
 
 export function Work() {
   return (
-    <ScrollScene id="work" aria-label="Selected work" length={2.2}>
-      <ScrollSceneStage className="flex flex-col justify-center overflow-clip pt-32">
+    <ScrollScene
+      id="work"
+      aria-label="Selected work"
+      className="work-scene"
+      length={2.2}
+    >
+      <ScrollSceneStage className="work-stage flex flex-col justify-center overflow-clip pt-32">
         <WorkReel />
       </ScrollSceneStage>
     </ScrollScene>

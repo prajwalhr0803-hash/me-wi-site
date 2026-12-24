@@ -75,7 +75,7 @@ export function Record() {
                 />
                 <Button
                   nativeButton={false}
-                  className="h-10 rounded-full bg-foreground px-5 text-xs font-semibold tracking-[0.14em] text-background uppercase hover:bg-primary hover:text-primary-foreground"
+                  className="h-10 min-h-11 rounded-full bg-foreground px-5 text-xs font-semibold tracking-[0.14em] text-background uppercase hover:bg-primary hover:text-primary-foreground"
                   render={<a href="/Prajwal_H_Rao_Resume.pdf" download />}
                 >
                   <Download data-icon="inline-start" />

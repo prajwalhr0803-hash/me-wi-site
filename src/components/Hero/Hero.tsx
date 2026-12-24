@@ -33,7 +33,7 @@ export function Hero() {
             <span aria-hidden="true" className="h-px w-8 bg-primary" />
             {HERO.role}
           </p>
-          <h1 className="font-serif text-[clamp(2.7rem,11vw,7rem)] leading-[0.93] font-normal tracking-[-0.025em] lg:text-[clamp(3rem,7vw,7rem)]">
+          <h1 className="font-serif text-[clamp(2.7rem,11vw,7rem)] leading-[0.93] font-normal tracking-[-0.025em] max-sm:text-[clamp(2.2rem,11vw,2.7rem)] lg:text-[clamp(3rem,7vw,7rem)]">
             <span className="block">I build software</span>
             <span className="block">
               from <em>interface</em> to
@@ -52,7 +52,7 @@ export function Hero() {
               See selected work
               <ArrowDown aria-hidden="true" className="size-4" />
             </Button>
-            <a href="#stack" className="group eyebrow inline-flex items-center gap-3">
+            <a href="#stack" className="group eyebrow inline-flex min-h-11 items-center gap-3">
               <span
                 aria-hidden="true"
                 className="inline-block h-px w-10 bg-primary transition-[width] duration-300 group-hover:w-14"

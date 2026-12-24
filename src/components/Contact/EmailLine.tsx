@@ -49,7 +49,7 @@ export function EmailLine() {
             // Hand off after the copy, while the page still has focus.
             window.location.href = CONTACT_MAILTO;
           }}
-          className="group inline-flex max-w-full items-center gap-4 font-mono text-[clamp(0.95rem,2.4vw,1.9rem)] tracking-[-0.02em] break-all transition-colors duration-200 hover:text-primary"
+          className="group inline-flex min-h-11 max-w-full items-center gap-4 font-mono text-[clamp(0.95rem,2.4vw,1.9rem)] tracking-[-0.02em] break-all transition-colors duration-200 hover:text-primary"
         >
           {CONTACT_EMAIL}
           <ArrowUpRight

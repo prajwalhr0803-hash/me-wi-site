@@ -13,7 +13,7 @@ export function Footer() {
             size="sm"
             variant="link"
             nativeButton={false}
-            className="text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase hover:text-primary"
+            className="min-h-11 px-3 text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase hover:text-primary"
             render={<a href="#top" />}
           >
             <ArrowUp data-icon="inline-start" />

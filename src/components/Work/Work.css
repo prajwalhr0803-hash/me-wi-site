@@ -3,3 +3,38 @@
   padding-left: max(clamp(1rem, 3vw, 3rem), calc((100vw - 1240px) / 2));
   padding-right: clamp(1rem, 3vw, 3rem);
 }
+
+@media (max-width: 767px), (max-height: 740px) {
+  #work {
+    height: auto !important;
+  }
+
+  #work .work-stage {
+    position: relative;
+    display: block;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    padding-block: 3rem;
+  }
+
+  #work .work-track {
+    width: min(1240px, calc(100% - 2rem));
+    margin: 2rem auto 0;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 0;
+    transform: none !important;
+    will-change: auto;
+  }
+
+  #work .work-track > li {
+    width: 100%;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  #work .work-track > li > article {
+    min-height: 0;
+  }
+}

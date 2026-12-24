@@ -28,7 +28,7 @@ export function Contact() {
             href={GITHUB_URL}
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-2 transition-colors hover:text-foreground"
+            className="flex min-h-11 items-center gap-2 transition-colors hover:text-foreground"
           >
             <GithubIcon className="size-3.5" />
             GitHub
@@ -37,7 +37,7 @@ export function Contact() {
             href={LINKEDIN_URL}
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-2 transition-colors hover:text-foreground"
+            className="flex min-h-11 items-center gap-2 transition-colors hover:text-foreground"
           >
             <LinkedinIcon className="size-3.5" />
             LinkedIn
