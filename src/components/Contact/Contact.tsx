@@ -6,14 +6,20 @@ import { EmailLine } from "@/components/Contact/EmailLine";
 export function Contact() {
   return (
     <section id="contact" className="relative pt-20 pb-24 md:pt-28 md:pb-32">
-      <div className="shell">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-border pb-4">
+      <div className="shell relative">
+        <span aria-hidden="true" className="ghost-num top-6 right-0">
+          06
+        </span>
+        <div className="relative flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-border pb-4">
           <p className="eyebrow text-primary">06 / Contact</p>
           <p className="eyebrow text-muted-foreground">Open to roles and projects</p>
         </div>
 
-        <h2 className="mt-12 max-w-[18ch] font-serif text-[clamp(2.6rem,7vw,6rem)] leading-[0.95] font-normal tracking-[-0.02em] text-balance">
-          Have a project or role in mind?
+        <h2
+          data-reveal
+          className="relative mt-12 max-w-[18ch] font-serif text-[clamp(2.6rem,7vw,6rem)] leading-[0.95] font-normal tracking-[-0.02em] text-balance"
+        >
+          Have a project or role in <em>mind</em>?
         </h2>
 
         <EmailLine />

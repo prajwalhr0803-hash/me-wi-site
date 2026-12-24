@@ -13,16 +13,22 @@ import { GITHUB_URL, LINKEDIN_URL } from "@/const/contact";
 export function Record() {
   return (
     <section id="record" className="relative py-24 md:py-32">
-      <div className="shell">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-border pb-4">
+      <div className="shell relative">
+        <span aria-hidden="true" className="ghost-num ghost-num--sm -right-2 bottom-2">
+          05
+        </span>
+        <div className="relative flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-border pb-4">
           <p className="eyebrow text-primary">05 / Record</p>
           <p className="eyebrow text-muted-foreground">The file so far</p>
         </div>
 
-        <div className="mt-14 grid gap-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
+        <div className="relative mt-14 grid gap-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
           <div className="flex flex-col items-start gap-8">
-            <h2 className="font-serif text-[clamp(2.6rem,5vw,4.6rem)] leading-[0.98] font-normal tracking-[-0.02em]">
-              The short version.
+            <h2
+              data-reveal
+              className="font-serif text-[clamp(2.6rem,5vw,4.6rem)] leading-[0.98] font-normal tracking-[-0.02em]"
+            >
+              The short <em>version</em>.
             </h2>
           </div>
 
@@ -36,13 +42,37 @@ export function Record() {
               language models to tools, runs them in a simulated environment, and records the
               results. The focus is practical model integration and reliable agent behavior.
             </p>
+            <dl
+              data-reveal
+              className="grid max-w-[34rem] grid-cols-3 gap-4 border-t border-border pt-5"
+            >
+              <div>
+                <dt className="sr-only">Shipping at Maplelabs since</dt>
+                <dd className="font-serif text-3xl leading-none">2025</dd>
+                <p className="data mt-2 text-muted-foreground uppercase">
+                  Shipping at Maplelabs
+                </p>
+              </div>
+              <div>
+                <dt className="sr-only">AWS certification</dt>
+                <dd className="font-serif text-3xl leading-none">AWS</dd>
+                <p className="data mt-2 text-muted-foreground uppercase">
+                  Developer Associate, DVA-C02
+                </p>
+              </div>
+              <div>
+                <dt className="sr-only">Degree GPA</dt>
+                <dd className="font-serif text-3xl leading-none">8.6<span className="text-lg text-muted-foreground">/10</span></dd>
+                <p className="data mt-2 text-muted-foreground uppercase">B.E. ISE GPA</p>
+              </div>
+            </dl>
             <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
-              <div className="flex items-center gap-2">
+              <div className="flex items-end gap-2">
                 <PixelCat
                   src="/cats/licking.png"
                   frames={5}
                   aspectRatio="15/18"
-                  className="pixel-cat-licking -mb-1 w-9 sm:w-10"
+                  className="pixel-cat-licking -mb-1 w-11 sm:w-12"
                 />
                 <Button
                   nativeButton={false}

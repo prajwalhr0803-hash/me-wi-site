@@ -40,7 +40,7 @@ export function EmailLine() {
 
   return (
     <>
-      <div className="mt-12 border-b border-border pb-4">
+      <div className="relative mt-12 border-b border-border pb-4">
         <a
           href={CONTACT_MAILTO}
           onClick={async (event) => {

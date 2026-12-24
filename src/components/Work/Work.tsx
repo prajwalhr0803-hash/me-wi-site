@@ -54,12 +54,15 @@ function WorkReel() {
 
   return (
     <>
-      <div className="shell">
-        <div className="flex items-end justify-between gap-6 border-b border-border pb-5">
+      <div className="shell relative">
+        <span aria-hidden="true" className="ghost-num -top-16 right-0">
+          03
+        </span>
+        <div className="relative flex items-end justify-between gap-6 border-b border-border pb-5">
           <div>
             <p className="eyebrow text-primary">03 / Selected work</p>
             <h2 className="mt-4 max-w-[20ch] font-serif text-[clamp(2.2rem,4.8vw,4.2rem)] leading-[1] font-normal tracking-[-0.02em] text-balance">
-              What shipped, and what&rsquo;s still learning.
+              What shipped, and what&rsquo;s still <em>learning</em>.
             </h2>
           </div>
           <div
@@ -92,7 +95,16 @@ function WorkReel() {
             }}
             className="w-[clamp(19rem,40vw,34rem)] shrink-0 origin-bottom"
           >
-            <article className="flex h-full min-h-[23rem] flex-col rounded-[2px] border border-border bg-card p-6 md:p-7">
+            <article className="flex h-full min-h-[27rem] flex-col overflow-hidden rounded-[4px] border border-border bg-card p-6 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-24px_rgb(36_27_18/0.35)] md:p-7">
+              <div className="relative -mx-6 -mt-6 mb-6 flex h-40 items-center justify-center overflow-hidden border-b border-border bg-[var(--paper-2)] md:-mx-7 md:-mt-7 md:h-44">
+                <span
+                  aria-hidden="true"
+                  className="absolute top-1/2 right-4 -translate-y-1/2 font-serif text-7xl italic text-foreground/10 select-none"
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <ProjectMark kind={project.mark} className="w-44 text-foreground/60" />
+              </div>
               <div className="flex items-baseline justify-between gap-4 font-mono text-xs tracking-[0.04em] uppercase">
                 <span className="whitespace-nowrap text-primary">
                   {String(i + 1).padStart(2, "0")} / {project.category}
@@ -108,11 +120,10 @@ function WorkReel() {
               <p className="mt-5 border-l-2 border-primary pl-3.5 text-[0.8125rem] leading-[1.6] text-pretty text-foreground/90">
                 {project.highlights.join(" ")}
               </p>
-              <div className="mt-auto flex items-end justify-between gap-5 pt-6">
+              <div className="mt-auto pt-6">
                 <p className="text-xs leading-[1.6] text-muted-foreground">
                   {project.technologies.join(" · ")}
                 </p>
-                <ProjectMark kind={project.mark} className="w-16 shrink-0 text-muted-foreground" />
               </div>
             </article>
           </li>

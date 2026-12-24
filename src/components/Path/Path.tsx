@@ -6,6 +6,7 @@
 import { useRef } from "react";
 import { useScrollFrame } from "@/hooks/use-scroll-frame";
 import { PATH_STOPS } from "@/const/path";
+import { PixelCat } from "@/components/PixelCat/PixelCat";
 import "./Path.css";
 
 export function Path() {
@@ -42,17 +43,23 @@ export function Path() {
 
   return (
     <section id="path" className="ground-sheet relative py-24 md:py-32">
-      <div className="shell">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-border pb-4">
+      <div className="shell relative">
+        <span aria-hidden="true" className="ghost-num top-10 right-0">
+          04
+        </span>
+        <div className="relative flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-border pb-4">
           <p className="eyebrow text-primary">04 / The path</p>
           <p className="eyebrow text-muted-foreground">2021 → now · 04 stops</p>
         </div>
 
-        <h2 className="mt-12 max-w-[20ch] font-serif text-[clamp(2.2rem,4.8vw,4.2rem)] leading-[1] font-normal tracking-[-0.02em] text-balance">
-          Every stop taught the next layer.
+        <h2
+          data-reveal
+          className="relative mt-12 max-w-[20ch] font-serif text-[clamp(2.2rem,4.8vw,4.2rem)] leading-[1] font-normal tracking-[-0.02em] text-balance"
+        >
+          Every stop taught the next <em>layer</em>.
         </h2>
 
-        <ol className="path-list mt-14 max-w-[58rem] md:mt-16">
+        <ol className="path-list relative mt-14 max-w-[58rem] md:mt-16">
           {PATH_STOPS.map((stop, i) => (
             <li
               key={stop.title}
@@ -96,6 +103,14 @@ export function Path() {
                 <p className="mt-3 max-w-[58ch] leading-relaxed text-pretty text-muted-foreground">
                   {stop.body}
                 </p>
+                {i === PATH_STOPS.length - 1 && (
+                  <PixelCat
+                    src="/cats/idle.png"
+                    frames={10}
+                    aspectRatio="23/16"
+                    className="pixel-cat-idle mt-5 w-16"
+                  />
+                )}
               </div>
             </li>
           ))}

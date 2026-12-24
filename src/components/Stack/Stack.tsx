@@ -13,6 +13,7 @@ import {
 import { ParallaxLayer, ParallaxLayers } from "@/components/ui/parallax-layers";
 import { clamp, smoothstep } from "@/lib/scroll-math";
 import { STACK_LAYERS } from "@/const/stack";
+import { PixelCat } from "@/components/PixelCat/PixelCat";
 import "./Stack.css";
 
 const LAST = STACK_LAYERS.length - 1;
@@ -64,11 +65,6 @@ function StackStage() {
   return (
     <>
       <ParallaxLayers aria-hidden="true" className="pointer-events-none">
-        <ParallaxLayer
-          depth={0.06}
-          distance={6}
-          className="bg-[radial-gradient(70%_50%_at_50%_30%,rgb(246_161_94/0.07),transparent_70%)]"
-        />
         <ParallaxLayer depth={0.16} distance={12} className="stack-grid" />
       </ParallaxLayers>
 
@@ -111,7 +107,7 @@ function StackStage() {
                   ref={(el) => {
                     nameRefs.current[i] = el;
                   }}
-                  className="block will-change-transform"
+                  className="block will-change-transform italic"
                 >
                   {layer.name}
                 </span>
@@ -133,7 +129,7 @@ function StackStage() {
                     <li key={tool}>
                       <Badge
                         variant="outline"
-                        className="h-auto rounded-full border-transparent bg-black px-2.5 py-1 font-mono text-xs leading-none tracking-[0.06em] text-white uppercase"
+                        className="h-auto rounded-full border-transparent bg-[var(--paper-0)] px-2.5 py-1 font-mono text-xs leading-none tracking-[0.06em] text-[var(--ink-1)] uppercase"
                       >
                         {tool}
                       </Badge>
@@ -160,6 +156,18 @@ function StackStage() {
           </li>
         ))}
       </ol>
+
+      <div
+        aria-hidden="true"
+        className="absolute bottom-16 left-[max(1.5rem,calc((100vw-1240px)/2))] hidden md:block"
+      >
+        <PixelCat
+          src="/cats/idle.png"
+          frames={10}
+          aspectRatio="23/16"
+          className="pixel-cat-idle w-24"
+        />
+      </div>
     </>
   );
 }
@@ -167,7 +175,7 @@ function StackStage() {
 export function Stack() {
   return (
     <ScrollScene id="stack" aria-label="The stack, layer by layer" length={3.4}>
-      <ScrollSceneStage className="ground-sheet">
+      <ScrollSceneStage className="ground-night">
         <StackStage />
       </ScrollSceneStage>
     </ScrollScene>

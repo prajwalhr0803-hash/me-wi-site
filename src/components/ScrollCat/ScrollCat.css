@@ -1,0 +1,15 @@
+/* Sits with its feet on the status rail's top border (the rail is h-10). */
+.scroll-cat {
+  position: fixed;
+  left: 4px;
+  bottom: 2.5rem;
+  z-index: 55;
+  pointer-events: none;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cat {
+    display: none;
+  }
+}

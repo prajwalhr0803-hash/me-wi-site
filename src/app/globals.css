@@ -131,6 +131,35 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Film grain over everything: one SVG noise layer unifies type, photo and cards. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='160'%20height='160'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.8'%20numOctaves='3'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='saturate'%20values='0'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url(%23n)'%20opacity='0.55'/%3E%3C/svg%3E");
+}
+
+/* Giant pale section numerals sitting behind titles (Honey Bee's .num, in serif). */
+.ghost-num {
+  position: absolute;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(9rem, 24vw, 24rem);
+  line-height: 0.75;
+  letter-spacing: -0.04em;
+  color: var(--foreground);
+  opacity: 0.06;
+  user-select: none;
+  pointer-events: none;
+}
+
+.ghost-num--sm {
+  font-size: clamp(7rem, 14vw, 13rem);
+}
+
 /* The pinned scroll scenes: a deeper sheet of the same warm stock. */
 .ground-sheet {
   --background: var(--paper-3);
@@ -148,6 +177,30 @@
   --border: rgb(36 27 18 / 0.24);
   --input: rgb(36 27 18 / 0.3);
   --ring: var(--orange-1);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Night sheet: the same warm stock after dark. One beat of contrast for the
+   pinned stack scene; the accent steps lighter so it reads on the deep ground. */
+.ground-night {
+  --background: #161009;
+  --foreground: var(--paper-0);
+  --card: #211710;
+  --card-foreground: var(--paper-0);
+  --popover: #211710;
+  --popover-foreground: var(--paper-0);
+  --muted: #2c2013;
+  --muted-foreground: #cbb693;
+  --secondary: #2c2013;
+  --secondary-foreground: var(--paper-0);
+  --primary: #df7d42;
+  --primary-foreground: var(--paper-0);
+  --accent: #df7d42;
+  --accent-foreground: var(--paper-0);
+  --border: rgb(247 243 233 / 0.16);
+  --input: rgb(247 243 233 / 0.28);
+  --ring: #df7d42;
   background: var(--background);
   color: var(--foreground);
 }
