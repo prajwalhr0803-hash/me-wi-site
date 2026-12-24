@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { Badge } from "@prajwalraopersonal/my-ui/ui/badge";
 import {
   ScrollScene,
@@ -23,6 +23,17 @@ function StackStage() {
   const readoutRef = useRef<HTMLSpanElement>(null);
   const gaugeRef = useRef<HTMLOListElement>(null);
   const current = useRef(-1);
+
+  // After a programmatic scroll (back-to-top / bottom nav / "show selected
+  // work") completes, reset the readout/gauge so the stack re-syncs on the
+  // next user scroll instead of showing a stale layer (e.g. stuck at Delivery).
+  useEffect(() => {
+    const onResync = () => {
+      current.current = -1;
+    };
+    window.addEventListener("stack-resync", onResync);
+    return () => window.removeEventListener("stack-resync", onResync);
+  }, []);
 
   // While a programmatic scroll (back-to-top / bottom nav / "show selected
   // work") is in flight, skip the panel cross-fades so the stack doesn't

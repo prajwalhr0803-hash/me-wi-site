@@ -23,24 +23,22 @@ export function SmoothScroll() {
       if (!target) return;
       event.preventDefault();
       // Flag a programmatic scroll so the pinned stack skips its rapid
-      // panel cross-fades during the glide. Cleared after scrolling settles.
+      // panel cross-fades during the glide. Cleared after the scroll
+      // duration plus a safety margin (setTimeout is the primary mechanism
+      // because Lenis may not fire scroll events during programmatic scrollTo,
+      // which previously left the flag stuck and the stack frozen at Delivery).
       setProgrammaticScrolling(true);
       lenis.scrollTo(target as HTMLElement, { duration: 1.4 });
+      setTimeout(() => {
+        setProgrammaticScrolling(false);
+        // Tell the stack to reset its readout/gauge so it re-syncs on
+        // the next user scroll instead of showing a stale layer.
+        window.dispatchEvent(new Event("stack-resync"));
+      }, 1600);
     };
     document.addEventListener("click", onClick);
 
-    // Clear the flag once Lenis finishes the programmatic glide so the
-    // stack resumes its normal scroll-driven animation.
-    let settleTimer: ReturnType<typeof setTimeout> | null = null;
-    const settle = () => {
-      if (settleTimer) clearTimeout(settleTimer);
-      settleTimer = setTimeout(() => setProgrammaticScrolling(false), 150);
-    };
-    lenis.on("scroll", settle);
-
     return () => {
-      lenis.off("scroll", settle);
-      if (settleTimer) clearTimeout(settleTimer);
       document.removeEventListener("click", onClick);
       off();
       lenis.destroy();
