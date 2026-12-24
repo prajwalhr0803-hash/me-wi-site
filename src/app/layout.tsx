@@ -5,7 +5,6 @@ import { Analytics } from "@vercel/analytics/next";
 import { SmoothScroll } from "@/components/SmoothScroll/SmoothScroll";
 import { RevealObserver } from "@/components/RevealObserver/RevealObserver";
 import { StatusRail } from "@/components/StatusRail/StatusRail";
-import { ScrollCat } from "@/components/ScrollCat/ScrollCat";
 
 export const metadata: Metadata = {
   title: "Prajwal H Rao | Full-Stack Developer",
@@ -14,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b1222",
+  themeColor: "#f1f1ec",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -28,7 +27,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         {children}
         <StatusRail />
-        <ScrollCat />
         <SmoothScroll />
         <RevealObserver />
         <SpeedInsights />

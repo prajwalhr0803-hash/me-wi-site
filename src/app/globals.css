@@ -11,27 +11,27 @@
 @source "../../node_modules/@prajwalraopersonal/my-ui/src";
 
 /*
-  Warm dossier. One neutral ramp (warm paper), one ink ramp and one orange
-  accent. Components only ever use the semantic tokens below, never the
-  primitives.
+  Cool dossier. One neutral ramp (cool paper), one ink ramp and one cobalt
+  accent, stepped per ground. Components only ever use the semantic tokens
+  below, never the primitives.
 */
 :root {
-  /* Primitive: warm neutral ramp, light to dark. */
-  --paper-0: #f7f3e9;
-  --paper-1: #efe9da;
-  --paper-2: #e7dfcd;
-  --paper-3: #e2d7c0;
-  --paper-4: #d8cbb1;
+  /* Primitive: neutral ramp, light to dark. */
+  --paper-0: #fcfcf9;
+  --paper-1: #f1f1ec;
+  --paper-2: #e6e7e0;
+  --paper-3: #d9dbd2;
+  --paper-4: #c6c9bd;
 
   /* Primitive: ink ramp. */
-  --ink-1: #241b12;
-  --ink-2: #4a3f31;
-  --ink-3: #6a5d4a;
-  --ink-4: #8b7d66;
+  --ink-1: #131519;
+  --ink-2: #2c2f36;
+  --ink-3: #565b63;
+  --ink-4: #868d94;
 
-  /* Primitive: the one accent hue, one step per ground it must read on. */
-  --orange-1: #963a07;
-  --orange-2: #a83f09;
+  /* Primitive: the one accent hue (cobalt), one step per ground. */
+  --signal-1: #1d2fbf;
+  --signal-2: #2438e0;
 
   /* Semantic: surfaces. */
   --background: var(--paper-1);
@@ -47,38 +47,38 @@
 
   /* Semantic: the accent. primary and accent are the same hue on purpose;
      ring follows it so focus never introduces a fourth colour. */
-  --primary: var(--orange-2);
+  --primary: var(--signal-2);
   --primary-foreground: var(--paper-0);
-  --accent: var(--orange-2);
+  --accent: var(--signal-2);
   --accent-foreground: var(--paper-0);
-  --ring: var(--orange-2);
-  --destructive: #a3341b;
+  --ring: var(--signal-2);
+  --destructive: #c22e12;
 
   /* Semantic: lines and fields. */
-  --border: rgb(36 27 18 / 0.18);
-  --input: rgb(36 27 18 / 0.26);
+  --border: rgb(19 21 25 / 0.16);
+  --input: rgb(19 21 25 / 0.26);
 
-  --chart-1: var(--orange-2);
+  --chart-1: var(--signal-2);
   --chart-2: var(--ink-3);
   --chart-3: var(--ink-1);
-  --chart-4: #a08a67;
+  --chart-4: #8b9299;
   --chart-5: var(--paper-4);
 
-  /* Semantic: success. A warm pine, far from the accent's hue. */
-  --success: #23402c;
-  --success-foreground: #f1f2e4;
-  --success-muted: #ccd6b8;
-  --success-indicator: #a3d07f;
+  /* Semantic: success. A deep pine, far from the accent's hue. */
+  --success: #14352a;
+  --success-foreground: #eef4ee;
+  --success-muted: #b9d6c8;
+  --success-indicator: #79d69a;
 
   --radius: 0.375rem;
   --sidebar: var(--paper-2);
   --sidebar-foreground: var(--ink-1);
-  --sidebar-primary: var(--orange-2);
+  --sidebar-primary: var(--signal-2);
   --sidebar-primary-foreground: var(--paper-0);
   --sidebar-accent: var(--paper-3);
   --sidebar-accent-foreground: var(--ink-1);
-  --sidebar-border: rgb(36 27 18 / 0.18);
-  --sidebar-ring: var(--orange-2);
+  --sidebar-border: rgb(19 21 25 / 0.16);
+  --sidebar-ring: var(--signal-2);
 }
 
 @theme inline {
@@ -168,15 +168,15 @@ body::after {
   --card-foreground: var(--ink-1);
   --muted: var(--paper-4);
   --muted-foreground: var(--ink-2);
-  --primary: var(--orange-1);
+  --primary: var(--signal-1);
   --primary-foreground: var(--paper-0);
   --secondary: var(--paper-4);
   --secondary-foreground: var(--ink-1);
-  --accent: var(--orange-1);
+  --accent: var(--signal-1);
   --accent-foreground: var(--paper-0);
-  --border: rgb(36 27 18 / 0.24);
-  --input: rgb(36 27 18 / 0.3);
-  --ring: var(--orange-1);
+  --border: rgb(19 21 25 / 0.22);
+  --input: rgb(19 21 25 / 0.3);
+  --ring: var(--signal-1);
   background: var(--background);
   color: var(--foreground);
 }
@@ -184,23 +184,23 @@ body::after {
 /* Night sheet: the same warm stock after dark. One beat of contrast for the
    pinned stack scene; the accent steps lighter so it reads on the deep ground. */
 .ground-night {
-  --background: #161009;
+  --background: #0e1013;
   --foreground: var(--paper-0);
-  --card: #211710;
+  --card: #171a1f;
   --card-foreground: var(--paper-0);
-  --popover: #211710;
+  --popover: #171a1f;
   --popover-foreground: var(--paper-0);
-  --muted: #2c2013;
-  --muted-foreground: #cbb693;
-  --secondary: #2c2013;
+  --muted: #22262e;
+  --muted-foreground: #a6adb5;
+  --secondary: #22262e;
   --secondary-foreground: var(--paper-0);
-  --primary: #df7d42;
-  --primary-foreground: var(--paper-0);
-  --accent: #df7d42;
-  --accent-foreground: var(--paper-0);
-  --border: rgb(247 243 233 / 0.16);
-  --input: rgb(247 243 233 / 0.28);
-  --ring: #df7d42;
+  --primary: #7d8cff;
+  --primary-foreground: #0e1013;
+  --accent: #7d8cff;
+  --accent-foreground: #0e1013;
+  --border: rgb(242 242 237 / 0.16);
+  --input: rgb(242 242 237 / 0.28);
+  --ring: #7d8cff;
   background: var(--background);
   color: var(--foreground);
 }

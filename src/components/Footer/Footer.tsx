@@ -3,7 +3,7 @@ import { Button } from "@prajwalraopersonal/my-ui/ui/button";
 
 export function Footer() {
   return (
-    <footer className="border-t border-border pb-16">
+    <footer className="border-t border-border pb-28">
       <div className="shell">
         <div className="flex flex-wrap items-center justify-between gap-4 py-6 text-sm text-muted-foreground">
           <div className="inline-flex overflow-hidden rounded-[4px] border border-border">

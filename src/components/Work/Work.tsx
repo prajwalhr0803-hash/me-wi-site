@@ -95,7 +95,7 @@ function WorkReel() {
             }}
             className="w-[clamp(19rem,40vw,34rem)] shrink-0 origin-bottom"
           >
-            <article className="flex h-full min-h-[27rem] flex-col overflow-hidden rounded-[4px] border border-border bg-card p-6 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-24px_rgb(36_27_18/0.35)] md:p-7">
+            <article className="flex h-full min-h-[27rem] flex-col overflow-hidden rounded-[4px] border border-border bg-card p-6 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-24px_rgb(19_21_25/0.35)] md:p-7">
               <div className="relative -mx-6 -mt-6 mb-6 flex h-40 items-center justify-center overflow-hidden border-b border-border bg-[var(--paper-2)] md:-mx-7 md:-mt-7 md:h-44">
                 <span
                   aria-hidden="true"

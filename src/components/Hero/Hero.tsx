@@ -1,4 +1,5 @@
 import { ArrowDown } from "lucide-react";
+import { Button } from "@prajwalraopersonal/my-ui/ui/button";
 import { LocalTime } from "@/components/Hero/LocalTime";
 import { HERO } from "@/const/hero";
 import "./Hero.css";
@@ -48,13 +49,14 @@ export function Hero() {
             {HERO.intro}
           </p>
           <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
-            <a
-              href="#work"
-              className="inline-flex items-center gap-2.5 rounded-full bg-foreground px-6 py-3 text-sm font-semibold tracking-[0.02em] text-background transition-colors duration-300 hover:bg-primary hover:text-primary-foreground"
+            <Button
+              nativeButton={false}
+              render={<a href="#work" />}
+              className="h-11 rounded-full bg-foreground px-6 text-sm font-semibold tracking-[0.02em] text-background shadow-none transition-colors duration-300 hover:bg-primary hover:text-primary-foreground"
             >
               See selected work
               <ArrowDown aria-hidden="true" className="size-4" />
-            </a>
+            </Button>
             <a href="#stack" className="group eyebrow inline-flex items-center gap-3">
               <span
                 aria-hidden="true"
@@ -96,7 +98,7 @@ export function Hero() {
         </figure>
       </div>
 
-      <div className="shell pb-20">
+      <div className="shell pb-28">
         <p className="data flex flex-wrap gap-x-6 gap-y-1.5 border-t border-border pt-4 text-muted-foreground uppercase">
           <span>Maplelabs — shipping since 2025</span>
           <span aria-hidden="true" className="text-primary">

@@ -62,7 +62,7 @@ export function EmailLine() {
       {toast && (
         <div
           role="status"
-          className="fixed right-4 bottom-16 z-[60] max-w-[min(26rem,calc(100vw-2rem))] rounded-[2px] bg-success px-4 py-3 text-success-foreground shadow-[0_20px_50px_-20px_rgb(36_27_18/0.55)] motion-safe:animate-[toast-in_0.45s_cubic-bezier(0.16,1,0.3,1)]"
+          className="fixed right-4 bottom-16 z-[60] max-w-[min(26rem,calc(100vw-2rem))] rounded-[2px] bg-success px-4 py-3 text-success-foreground shadow-[0_20px_50px_-20px_rgb(19_21_25/0.55)] motion-safe:animate-[toast-in_0.45s_cubic-bezier(0.16,1,0.3,1)]"
         >
           <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.1em] uppercase">
             <span

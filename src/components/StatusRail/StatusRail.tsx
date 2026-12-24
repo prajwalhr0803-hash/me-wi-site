@@ -1,13 +1,19 @@
 "use client";
 
-// Fixed bottom rail: availability, section index, scroll progress.
-// Progress is written straight to the DOM from the shared scroll loop;
-// only the active section goes through state, and only when it changes.
+// Floating pill navbar: availability, section index, scroll progress.
+// The walking cat rides the pill's top edge from left to right with page
+// progress (the travelling-cat signature, attached to the nav itself).
+// Progress and the cat are written straight to the DOM from the shared
+// scroll loop; only the active section goes through state, when it changes.
 import { useEffect, useRef, useState } from "react";
 import { useScrollFrame } from "@/hooks/use-scroll-frame";
+import { PixelCat } from "@/components/PixelCat/PixelCat";
 import { SECTIONS } from "@/const/sections";
+import "./StatusRail.css";
 
 export function StatusRail() {
+  const pillRef = useRef<HTMLDivElement>(null);
+  const catRef = useRef<HTMLSpanElement>(null);
   const barRef = useRef<HTMLSpanElement>(null);
   const pctRef = useRef<HTMLSpanElement>(null);
   const [active, setActive] = useState("top");
@@ -19,6 +25,12 @@ export function StatusRail() {
     if (pctRef.current) {
       const next = `${String(Math.round(p * 100)).padStart(2, "0")}%`;
       if (pctRef.current.textContent !== next) pctRef.current.textContent = next;
+    }
+    const pill = pillRef.current;
+    const cat = catRef.current;
+    if (pill && cat) {
+      const travel = Math.max(0, pill.offsetWidth - cat.offsetWidth - 16);
+      cat.style.transform = `translate3d(${(8 + p * travel).toFixed(1)}px, 0, 0)`;
     }
   });
 
@@ -40,14 +52,32 @@ export function StatusRail() {
   }, []);
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-secondary/90 backdrop-blur-md">
-      <div className="shell flex h-10 items-center justify-between gap-4">
-        <span className="flex items-center gap-2 font-mono text-xs tracking-[0.1em] text-muted-foreground uppercase [text-box:trim-both_cap_alphabetic]">
-          <span aria-hidden="true" className="size-1.5 rounded-full bg-primary" />
-          Open to new roles
+    <div className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-3">
+      <div
+        ref={pillRef}
+        className="pointer-events-auto relative flex items-center gap-1 rounded-full border border-background/10 bg-foreground p-1.5 text-background shadow-[0_16px_40px_-12px_rgb(19_21_25/0.35)]"
+      >
+        <span
+          aria-hidden="true"
+          ref={catRef}
+          className="rail-cat absolute -top-[25px] left-0 will-change-transform"
+        >
+          <PixelCat
+            src="/cats/walk.png"
+            frames={8}
+            aspectRatio="28/16"
+            className="pixel-cat-walk w-11"
+          />
         </span>
 
-        <nav aria-label="Sections" className="hidden items-center gap-1 md:flex">
+        <span className="flex items-center gap-2 px-2.5 font-mono text-[11px] tracking-[0.08em] whitespace-nowrap uppercase">
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-[#7d8cff]" />
+          <span className="max-sm:hidden">Open to roles</span>
+        </span>
+
+        <span aria-hidden="true" className="h-4 w-px bg-background/20" />
+
+        <nav aria-label="Sections" className="hidden items-center gap-0.5 md:flex">
           {SECTIONS.map(({ id, label }) => {
             const current = active === id;
             return (
@@ -55,37 +85,31 @@ export function StatusRail() {
                 key={id}
                 href={`#${id}`}
                 aria-current={current ? "true" : undefined}
-                className={`group flex min-h-6 items-center gap-1.5 px-1.5 text-xs tracking-[0.08em] uppercase transition-colors [text-box:trim-both_cap_alphabetic] ${
+                className={`flex min-h-8 items-center rounded-full px-3 text-[11px] tracking-[0.08em] uppercase transition-colors ${
                   current
-                    ? "font-semibold text-primary"
-                    : "font-medium text-foreground hover:text-primary"
+                    ? "bg-background font-semibold text-foreground"
+                    : "text-background/70 hover:text-background"
                 }`}
               >
-                <span
-                  aria-hidden="true"
-                  className={`size-1.5 border transition-colors ${
-                    current
-                      ? "border-primary bg-primary"
-                      : "border-foreground/40 group-hover:border-primary"
-                  }`}
-                />
                 {label}
               </a>
             );
           })}
         </nav>
 
-        <span className="flex items-center gap-2.5">
+        <span aria-hidden="true" className="hidden h-4 w-px bg-background/20 md:block" />
+
+        <span className="flex items-center gap-2.5 px-2.5">
           <span
             ref={pctRef}
-            className="w-9 text-right font-mono text-xs text-foreground tabular-nums"
+            className="w-9 text-right font-mono text-[11px] tabular-nums"
           >
             00%
           </span>
-          <span aria-hidden="true" className="relative block h-[3px] w-16 bg-foreground/15 sm:w-24">
+          <span aria-hidden="true" className="relative block h-[3px] w-12 overflow-hidden rounded-full bg-background/20 sm:w-20">
             <span
               ref={barRef}
-              className="absolute inset-0 origin-left bg-primary"
+              className="absolute inset-0 origin-left bg-[#7d8cff]"
               style={{ transform: "scaleX(0)" }}
             />
           </span>

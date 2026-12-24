@@ -1,0 +1,10 @@
+/* The cat riding the pill navbar: hidden when motion is reduced. */
+.rail-cat {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail-cat {
+    display: none;
+  }
+}
