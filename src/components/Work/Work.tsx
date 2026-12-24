@@ -57,13 +57,13 @@ function WorkReel() {
   return (
     <>
       <div className="shell relative">
-        <span aria-hidden="true" className="ghost-num -top-16 right-0">
+        <span aria-hidden="true" className="ghost-num -top-16 right-0 max-md:hidden">
           03
         </span>
-        <div className="relative flex items-end justify-between gap-6 border-b border-border pb-5">
+        <div className="relative flex items-end justify-between gap-6 border-b border-border pb-5 max-md:flex-col max-md:items-center max-md:text-center">
           <div>
             <p className="eyebrow text-primary">03 / Selected work</p>
-            <h2 className="mt-4 max-w-[20ch] font-serif text-[clamp(2.2rem,4.8vw,4.2rem)] leading-[1] font-normal tracking-[-0.02em] text-balance">
+            <h2 className="mt-4 max-w-[20ch] font-serif text-[clamp(2.2rem,4.8vw,4.2rem)] leading-[1] font-normal tracking-[-0.02em] text-balance max-md:mx-auto">
               What shipped, and what&rsquo;s still <em>learning</em>.
             </h2>
           </div>
@@ -107,23 +107,23 @@ function WorkReel() {
                 </span>
                 <ProjectMark kind={project.mark} className="w-44 text-foreground/60" />
               </div>
-              <div className="flex items-baseline justify-between gap-4 font-mono text-xs tracking-[0.04em] uppercase">
+              <div className="flex items-baseline justify-between gap-4 font-mono text-xs tracking-[0.04em] uppercase max-md:flex-col max-md:items-center max-md:gap-1">
                 <span className="whitespace-nowrap text-primary">
                   {String(i + 1).padStart(2, "0")} / {project.category}
                 </span>
                 <span className="text-right text-muted-foreground">{project.period}</span>
               </div>
-              <h3 className="mt-6 font-serif text-[clamp(1.5rem,2.3vw,2rem)] leading-[1.05] font-normal tracking-[-0.01em] text-balance">
+              <h3 className="mt-6 font-serif text-[clamp(1.5rem,2.3vw,2rem)] leading-[1.05] font-normal tracking-[-0.01em] text-balance max-md:text-center">
                 {project.title}
               </h3>
-              <p className="mt-4 text-sm leading-[1.6] text-pretty text-muted-foreground">
+              <p className="mt-4 text-sm leading-[1.6] text-pretty text-muted-foreground max-md:text-base max-md:text-center">
                 {project.summary}
               </p>
-              <p className="mt-5 border-l-2 border-primary pl-3.5 text-[0.8125rem] leading-[1.6] text-pretty text-foreground/90">
+              <p className="mt-5 border-l-2 border-primary pl-3.5 text-[0.8125rem] leading-[1.6] text-pretty text-foreground/90 max-md:border-l-0 max-md:border-t-2 max-md:pt-3.5 max-md:pl-0 max-md:text-center max-md:text-[0.9375rem]">
                 {project.highlights.join(" ")}
               </p>
               <div className="mt-auto pt-6">
-                <p className="text-xs leading-[1.6] text-muted-foreground">
+                <p className="text-xs leading-[1.6] text-muted-foreground max-md:text-center">
                   {project.technologies.join(" · ")}
                 </p>
               </div>

@@ -124,7 +124,7 @@ export function StatusRail() {
           if (event.target === event.currentTarget) setMenuOpen(false);
         }}
       >
-        <div className="flex min-h-16 items-center justify-between border-b border-border px-5">
+        <div className="relative flex min-h-16 items-center justify-center border-b border-border px-5">
           <h2 id="mobile-section-title" className="eyebrow text-primary">
             Sections
           </h2>
@@ -132,12 +132,12 @@ export function StatusRail() {
             type="button"
             aria-label="Close section menu"
             onClick={() => setMenuOpen(false)}
-            className="flex size-11 items-center justify-center rounded-full transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
+            className="absolute right-2 flex size-11 items-center justify-center rounded-full transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
           >
             <X aria-hidden="true" className="size-4" />
           </button>
         </div>
-        <nav aria-label="Sections" className="grid gap-1 p-4">
+        <nav aria-label="Sections" className="grid gap-1 p-4 text-center">
           {SECTIONS.map(({ id, label }) => {
             const current = active === id;
             return (
@@ -146,7 +146,7 @@ export function StatusRail() {
                 href={`#${id}`}
                 aria-current={current ? "true" : undefined}
                 onClick={() => setMenuOpen(false)}
-                className={`flex min-h-11 items-center rounded-[4px] px-4 text-sm uppercase tracking-[0.08em] transition-colors ${
+                className={`flex min-h-11 items-center justify-center rounded-[4px] px-4 text-sm uppercase tracking-[0.08em] transition-colors ${
                   current
                     ? "bg-muted font-semibold text-foreground"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground"

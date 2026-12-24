@@ -7,8 +7,8 @@ export function Hero() {
   return (
     <section id="top" aria-label="Introduction" className="relative flex min-h-svh flex-col">
       <div className="shell pt-5">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1.5 border-b border-border pb-4">
-          <p className="flex items-baseline gap-2.5">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1.5 border-b border-border pb-4 max-md:flex-col max-md:items-center max-md:gap-2 max-md:text-center">
+          <p className="flex items-baseline gap-2.5 max-md:justify-center">
             <span
               aria-hidden="true"
               className="size-1.5 translate-y-[-0.15em] bg-primary"
@@ -17,33 +17,29 @@ export function Hero() {
               {HERO.name}
             </span>
           </p>
-          <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 font-mono text-[0.6875rem] tracking-[0.08em] text-muted-foreground uppercase [text-box:trim-both_cap_alphabetic] max-sm:flex-nowrap max-sm:text-[0.6rem] max-sm:whitespace-nowrap">
-            <span>Portfolio · {HERO.year}</span>
-            <span aria-hidden="true" className="text-muted-foreground/50">
-              /
-            </span>
-            <span>{HERO.place}</span>
+          <p className="font-mono text-[0.6875rem] tracking-[0.08em] text-muted-foreground uppercase [text-box:trim-both_cap_alphabetic]">
+            {HERO.place}
           </p>
         </div>
       </div>
 
       <div className="shell grid flex-1 items-center gap-x-12 gap-y-10 pt-[5vh] pb-10 md:grid-cols-[minmax(0,1fr)_auto]">
-        <div className="hero-in flex max-w-[60rem] flex-col items-start gap-7">
+        <div className="hero-in flex max-w-[60rem] flex-col items-start gap-7 max-md:mx-auto max-md:items-center max-md:text-center">
           <p className="eyebrow flex items-center gap-3 text-primary">
             <span aria-hidden="true" className="h-px w-8 bg-primary" />
             {HERO.role}
           </p>
-          <h1 className="font-serif text-[clamp(2.7rem,11vw,7rem)] leading-[0.93] font-normal tracking-[-0.025em] max-sm:text-[clamp(2.2rem,11vw,2.7rem)] lg:text-[clamp(3rem,7vw,7rem)]">
+          <h1 className="font-serif text-[clamp(2.7rem,11vw,7rem)] leading-[0.93] font-normal tracking-[-0.025em] max-md:text-balance max-sm:text-[clamp(2.2rem,11vw,2.7rem)] lg:text-[clamp(3rem,7vw,7rem)]">
             <span className="block">I build software</span>
             <span className="block">
               from <em>interface</em> to
             </span>
             <span className="block">infrastructure.</span>
           </h1>
-          <p className="max-w-[36rem] text-[clamp(1rem,1.3vw,1.15rem)] leading-[1.6] text-pretty text-muted-foreground">
+          <p className="max-w-[36rem] text-[clamp(1rem,1.3vw,1.15rem)] leading-[1.6] text-pretty text-muted-foreground max-md:mx-auto">
             {HERO.intro}
           </p>
-          <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
+          <div className="flex flex-wrap items-center gap-x-7 gap-y-4 max-md:justify-center">
             <Button
               nativeButton={false}
               render={<a href="#work" />}
@@ -62,7 +58,7 @@ export function Hero() {
           </div>
         </div>
 
-        <figure className="hero-photo relative w-40 shrink-0 justify-self-start sm:w-[min(52vw,14rem)] md:w-[clamp(15rem,24vw,22rem)] md:justify-self-end">
+        <figure className="hero-photo relative w-40 shrink-0 justify-self-start max-md:justify-self-center sm:w-[min(52vw,14rem)] md:w-[clamp(15rem,24vw,22rem)] md:justify-self-end">
           <span
             aria-hidden="true"
             className="absolute -top-10 -left-10 z-0 hidden font-serif text-[8rem] leading-none italic text-foreground/10 select-none sm:block md:-left-16 md:text-[9.5rem]"
@@ -84,7 +80,7 @@ export function Hero() {
               src="/logo.png"
             />
           </span>
-          <figcaption className="data relative mt-3 flex items-baseline justify-between gap-4 border-t border-border bg-background pt-2 text-muted-foreground uppercase">
+          <figcaption className="data relative mt-3 flex items-baseline justify-between gap-4 border-t border-border bg-background pt-2 text-muted-foreground uppercase max-md:justify-center">
             <span>
               Bengaluru · {HERO.year}
             </span>
@@ -93,7 +89,7 @@ export function Hero() {
       </div>
 
       <div className="shell pb-28">
-        <p className="data flex flex-wrap gap-x-6 gap-y-1.5 border-t border-border pt-4 text-muted-foreground uppercase">
+        <p className="data flex flex-wrap gap-x-6 gap-y-1.5 border-t border-border pt-4 text-muted-foreground uppercase max-md:justify-center max-md:text-center">
           <span>Maplelabs — shipping since 2025</span>
           <span aria-hidden="true" className="text-primary">
             ·

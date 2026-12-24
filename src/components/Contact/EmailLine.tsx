@@ -40,7 +40,7 @@ export function EmailLine() {
 
   return (
     <>
-      <div className="relative mt-12 border-b border-border pb-4">
+      <div className="relative mt-12 border-b border-border pb-4 max-md:text-center">
         <a
           href={CONTACT_MAILTO}
           onClick={async (event) => {
@@ -49,7 +49,7 @@ export function EmailLine() {
             // Hand off after the copy, while the page still has focus.
             window.location.href = CONTACT_MAILTO;
           }}
-          className="group inline-flex min-h-11 max-w-full items-center gap-4 font-mono text-[clamp(0.95rem,2.4vw,1.9rem)] tracking-[-0.02em] break-all transition-colors duration-200 hover:text-primary"
+          className="group inline-flex min-h-11 max-w-full items-center gap-4 font-mono text-[clamp(0.95rem,2.4vw,1.9rem)] tracking-[-0.02em] break-all transition-colors duration-200 hover:text-primary max-md:justify-center"
         >
           {CONTACT_EMAIL}
           <ArrowUpRight
@@ -62,7 +62,7 @@ export function EmailLine() {
       {toast && (
         <div
           role="status"
-          className="fixed right-4 bottom-16 z-[60] max-w-[min(26rem,calc(100vw-2rem))] rounded-[2px] bg-success px-4 py-3 text-success-foreground shadow-[0_20px_50px_-20px_rgb(19_21_25/0.55)] motion-safe:animate-[toast-in_0.45s_cubic-bezier(0.16,1,0.3,1)]"
+          className="fixed right-4 bottom-16 z-[60] max-w-[min(26rem,calc(100vw-2rem))] rounded-[2px] bg-success px-4 py-3 text-success-foreground shadow-[0_20px_50px_-20px_rgb(19_21_25/0.55)] motion-safe:animate-[toast-in_0.45s_cubic-bezier(0.16,1,0.3,1)] max-md:right-1/2 max-md:translate-x-1/2"
         >
           <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.1em] uppercase">
             <span
