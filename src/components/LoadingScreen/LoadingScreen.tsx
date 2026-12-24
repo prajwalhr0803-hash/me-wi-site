@@ -47,7 +47,7 @@ export function LoadingScreen({ mode }: { mode?: LoaderMode } = {}) {
 
   const hide = () => {
     setIsExiting(true);
-    hideTimer.current = setTimeout(() => setIsVisible(false), 150);
+    hideTimer.current = setTimeout(() => setIsVisible(false), 100);
   };
 
   useEffect(() => {
@@ -76,8 +76,8 @@ export function LoadingScreen({ mode }: { mode?: LoaderMode } = {}) {
     timeoutScheduled.current = true;
 
     const start = Date.now();
-    const VISIBLE = 700; // ms the mask stays fully visible while progress fills
-    const FADE = 500; // ms fade-out transition
+    const VISIBLE = 450; // ms the mask stays fully visible while progress fills
+    const FADE = 300; // ms fade-out transition
 
     iv = setInterval(() => {
       const elapsed = Date.now() - start;
