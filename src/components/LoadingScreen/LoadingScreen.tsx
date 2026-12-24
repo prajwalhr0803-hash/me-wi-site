@@ -19,14 +19,19 @@ import { Progress } from "@prajwalraopersonal/my-ui/ui/progress";
  *   but survives client navigation (so it doesn't re-appear).
  * - `timeoutScheduled` distinguishes StrictMode re-mount (let first mount's
  *   timeout handle exit) from real navigation remount (hide immediately).
- * - The element stays mounted during the 1000ms fade-out so the exit
- *   transition actually plays instead of disappearing abruptly.
+ * - The element stays mounted during the fade-out so the exit transition
+ *   actually plays instead of disappearing abruptly.
  */
 export function LoadingScreen() {
   const [isVisible, setIsVisible] = useState(true);
   const [isExiting, setIsExiting] = useState(false);
   const [progress, setProgress] = useState(0);
   const timeoutScheduled = useRef(false);
+
+  // Timing: progress fills 0→92 over the visible window, then a fade-out.
+  const VISIBLE = 700; // ms the mask stays fully visible while progress fills
+  const FADE = 500; // ms fade-out transition
+  const TOTAL = VISIBLE + FADE; // ~1.2 s on screen
 
   useEffect(() => {
     if ((window as any).__lsShown) {
@@ -41,18 +46,19 @@ export function LoadingScreen() {
     (window as any).__lsShown = true;
     timeoutScheduled.current = true;
 
-    let p = 0;
+    const start = Date.now();
+    // Fill the progress bar 0→92 over the visible window.
     const iv = setInterval(() => {
-      p = Math.min(p + 4, 92);
-      setProgress(p);
-    }, 70);
+      const elapsed = Date.now() - start;
+      setProgress(Math.min(Math.round((elapsed / VISIBLE) * 92), 92));
+    }, 30);
 
-    // 200 ms visible, then a 1000 ms fade-out — total ~1.2 s on screen.
+    // Fade out after the progress bar completes, then unmount.
     const t = setTimeout(() => {
       clearInterval(iv);
       setIsExiting(true);
-      setTimeout(() => setIsVisible(false), 1000);
-    }, 200);
+      setTimeout(() => setIsVisible(false), FADE);
+    }, VISIBLE);
 
     return () => {
       // Don't clear the timeout: StrictMode cleanup would prevent exit.
@@ -64,7 +70,7 @@ export function LoadingScreen() {
 
   return (
     <div
-      className={`fixed inset-0 z-[100] bg-background flex flex-col items-center justify-center gap-4 transition-opacity duration-1000 ${
+      className={`fixed inset-0 z-[100] bg-background flex flex-col items-center justify-center gap-4 transition-opacity duration-[500ms] ${
         isExiting ? "opacity-0" : ""
       }`}
       aria-hidden="true"
