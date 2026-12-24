@@ -42,10 +42,7 @@ export function Contact() {
             <LinkedinIcon className="size-3.5" />
             LinkedIn
           </a>
-          <a href="tel:+917022265891" className="transition-colors hover:text-foreground">
-            +91 70222 65891
-          </a>
-          <span>Bengaluru, India</span>
+          <span>Open to travel</span>
         </div>
       </div>
     </section>

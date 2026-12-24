@@ -3,13 +3,12 @@ import { Button } from "@prajwalraopersonal/my-ui/ui/button";
 
 export function Footer() {
   return (
-    <footer className="border-t border-border pb-24">
+    <footer className="border-t border-border pb-16">
       <div className="shell">
-        <div className="flex flex-wrap items-center justify-between gap-4 py-4 text-sm text-muted-foreground">
+        <div className="flex flex-wrap items-center justify-between gap-4 py-2 text-sm text-muted-foreground">
           <div className="inline-flex overflow-hidden rounded-[4px] border border-border">
             <img alt="" loading="lazy" width="120" height="90" decoding="async" className="block h-auto w-20" src="/footer-logo.gif" />
           </div>
-          <span>Built in Bengaluru</span>
           <Button
             size="sm"
             variant="link"
