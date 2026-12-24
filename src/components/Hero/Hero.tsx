@@ -1,6 +1,5 @@
 import { ArrowDown } from "lucide-react";
 import { Button } from "@prajwalraopersonal/my-ui/ui/button";
-import { LocalTime } from "@/components/Hero/LocalTime";
 import { HERO } from "@/const/hero";
 import "./Hero.css";
 
@@ -20,10 +19,6 @@ export function Hero() {
           </p>
           <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 font-mono text-[0.6875rem] tracking-[0.08em] text-muted-foreground uppercase [text-box:trim-both_cap_alphabetic] max-sm:flex-nowrap max-sm:text-[0.6rem] max-sm:whitespace-nowrap">
             <span>Portfolio · {HERO.year}</span>
-            <span aria-hidden="true" className="text-muted-foreground/50">
-              /
-            </span>
-            <LocalTime />
             <span aria-hidden="true" className="text-muted-foreground/50">
               /
             </span>
