@@ -76,8 +76,8 @@ export function LoadingScreen({ mode }: { mode?: LoaderMode } = {}) {
     timeoutScheduled.current = true;
 
     const start = Date.now();
-    const VISIBLE = 450; // ms the mask stays fully visible while progress fills
-    const FADE = 300; // ms fade-out transition
+    const VISIBLE = 350; // ms the mask stays fully visible while progress fills
+    const FADE = 200; // ms fade-out transition
 
     iv = setInterval(() => {
       const elapsed = Date.now() - start;
