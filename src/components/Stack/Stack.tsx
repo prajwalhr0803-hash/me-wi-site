@@ -15,6 +15,7 @@ import { PixelCat } from "@/components/PixelCat/PixelCat";
 import "./Stack.css";
 
 const LAST = STACK_LAYERS.length - 1;
+const PANEL_FADE_WINDOW = 0.22;
 
 function StackStage() {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -56,12 +57,13 @@ function StackStage() {
       const local = pos - i;
       const panel = panelRefs.current[i];
       if (panel) {
-        // The leaving layer fades out first, the arriving one fades in after,
-        // so two paragraphs are never legible on top of each other.
+        // Finish fading out each layer before fading in the next one.
         const op =
           local >= 0
-            ? 1 - smoothstep(clamp(local / 0.45))
-            : smoothstep(clamp((local + 0.75) / 0.5));
+            ? 1 - smoothstep(clamp(local / PANEL_FADE_WINDOW))
+            : smoothstep(
+                clamp((local + 1 - PANEL_FADE_WINDOW) / PANEL_FADE_WINDOW),
+              );
         panel.style.opacity = op.toFixed(3);
       }
       const name = nameRefs.current[i];
