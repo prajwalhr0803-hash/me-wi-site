@@ -114,6 +114,12 @@ export function StatusRail() {
         className="mobile-section-menu"
         onCancel={() => setMenuOpen(false)}
         onClose={() => setMenuOpen(false)}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            event.preventDefault();
+            setMenuOpen(false);
+          }
+        }}
         onClick={(event) => {
           if (event.target === event.currentTarget) setMenuOpen(false);
         }}
