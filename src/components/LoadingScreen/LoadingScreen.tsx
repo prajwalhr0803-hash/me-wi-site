@@ -2,20 +2,23 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Progress } from "@prajwalraopersonal/my-ui/ui/progress";
+import { CircularLoaded } from "@/components/LoadingScreen/CircularLoaded";
 import {
   isProgrammaticScrolling,
   setProgrammaticScrolling,
   subscribeProgrammaticScroll,
 } from "@/lib/programmatic-scroll";
 
+type LoaderMode = "bar" | "circular";
+
 /**
- * Full-screen loading mask shown on initial page load and during
- * programmatic scrolls (back-to-top / bottom nav / "see selected work").
+ * Full-screen loading mask shown on initial page load (bar loader) and during
+ * programmatic scrolls (back-to-top / bottom navbar / "see selected work")
+ * using a circular loaded component instead.
  *
  * On refresh the page paints at the top first, then the browser restores
  * scroll position — a jittery twitch. This overlay covers the viewport so
- * nothing twitches into view. It also appears during client-side scroll
- * transitions so the stack's pinned section doesn't flash mid-scroll.
+ * nothing twitches into view.
  *
  * Notes:
  * - The hide timeout is never cleared in cleanup, so React StrictMode
@@ -23,20 +26,22 @@ import {
  * - `window.__lsShown` is lost on refresh (so the mask shows on refresh)
  *   but survives client navigation (so it doesn't re-appear on nav).
  */
-export function LoadingScreen() {
+export function LoadingScreen({ mode }: { mode?: LoaderMode } = {}) {
   const [isVisible, setIsVisible] = useState(true);
   const [isExiting, setIsExiting] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [loaderMode, setLoaderMode] = useState<LoaderMode>(mode ?? "bar");
   const timeoutScheduled = useRef(false);
   const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const show = () => {
+  const show = (nextMode?: LoaderMode) => {
     if (hideTimer.current) {
       clearTimeout(hideTimer.current);
       hideTimer.current = null;
     }
     setIsExiting(false);
     setProgress(0);
+    if (nextMode) setLoaderMode(nextMode);
     setIsVisible(true);
   };
 
@@ -53,15 +58,20 @@ export function LoadingScreen() {
     if ((window as any).__lsShown) {
       // Not first mount: only subscribe to programmatic scroll events.
       unsub = subscribeProgrammaticScroll((scrolling) => {
-        if (scrolling) show();
-        else hide();
+        if (scrolling) {
+          if (visibleTimer) clearTimeout(visibleTimer);
+          clearInterval(iv);
+          show("circular");
+        } else {
+          hide();
+        }
       });
       return () => {
         unsub && unsub();
       };
     }
 
-    // First mount: initial load display.
+    // First mount: initial load display (bar loader).
     (window as any).__lsShown = true;
     timeoutScheduled.current = true;
 
@@ -85,7 +95,7 @@ export function LoadingScreen() {
       if (scrolling) {
         if (visibleTimer) clearTimeout(visibleTimer);
         clearInterval(iv);
-        show();
+        show("circular");
       } else {
         hide();
       }
@@ -105,7 +115,11 @@ export function LoadingScreen() {
       }`}
       aria-hidden="true"
     >
-      <Progress value={progress} className="w-[20rem] h-1" />
+      {loaderMode === "circular" ? (
+        <CircularLoaded />
+      ) : (
+        <Progress value={progress} className="w-[20rem] h-1" />
+      )}
       <span className="text-muted-foreground text-xs tracking-[0.16em] uppercase">
         Loading
       </span>
