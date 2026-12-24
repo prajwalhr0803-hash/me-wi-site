@@ -47,7 +47,7 @@ export function LoadingScreen({ mode }: { mode?: LoaderMode } = {}) {
 
   const hide = () => {
     setIsExiting(true);
-    hideTimer.current = setTimeout(() => setIsVisible(false), 500);
+    hideTimer.current = setTimeout(() => setIsVisible(false), 300);
   };
 
   useEffect(() => {
