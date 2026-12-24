@@ -1,6 +1,6 @@
 "use client";
 
-// Floating pill navbar: availability, section index, scroll progress.
+// Floating pill navbar: section index; the cat shows scroll progress.
 // The walking cat rides the pill's top edge from left to right with page
 // progress (the travelling-cat signature, attached to the nav itself).
 // Progress and the cat are written straight to the DOM from the shared
@@ -44,6 +44,9 @@ export function StatusRail() {
     return () => io.disconnect();
   }, []);
 
+  const activeLabel =
+    SECTIONS.find((section) => section.id === active)?.label ?? "Top";
+
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-3">
       <div
@@ -63,12 +66,10 @@ export function StatusRail() {
           />
         </span>
 
-        <span className="flex items-center gap-2 px-2.5 font-mono text-[11px] tracking-[0.08em] whitespace-nowrap uppercase">
+        <span className="flex items-center gap-2 px-2.5 font-mono text-[11px] tracking-[0.08em] whitespace-nowrap uppercase md:hidden">
           <span aria-hidden="true" className="size-1.5 rounded-full bg-[#7d8cff]" />
-          <span>Open to roles</span>
+          <span>{activeLabel}</span>
         </span>
-
-        <span aria-hidden="true" className="hidden h-4 w-px bg-background/20 md:block" />
 
         <nav aria-label="Sections" className="hidden items-center gap-0.5 md:flex">
           {SECTIONS.map(({ id, label }) => {

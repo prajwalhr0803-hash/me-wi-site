@@ -93,7 +93,6 @@ export function Hero() {
             <span>
               Bengaluru · {HERO.year}
             </span>
-            <span className="text-primary">{HERO.availability}</span>
           </figcaption>
         </figure>
       </div>

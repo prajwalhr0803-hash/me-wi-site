@@ -5,14 +5,13 @@ import { EmailLine } from "@/components/Contact/EmailLine";
 
 export function Contact() {
   return (
-    <section id="contact" className="relative pt-20 pb-24 md:pt-28 md:pb-32">
+    <section id="contact" className="relative pt-20 pb-16 md:pt-28 md:pb-20">
       <div className="shell relative">
         <span aria-hidden="true" className="ghost-num top-6 right-0">
           06
         </span>
         <div className="relative flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-border pb-4">
           <p className="eyebrow text-primary">06 / Contact</p>
-          <p className="eyebrow text-muted-foreground">Open to roles and projects</p>
         </div>
 
         <h2
