@@ -16,18 +16,18 @@
   below, never the primitives.
 */
 :root {
-  /* Primitive: neutral ramp, light to dark. */
-  --paper-0: #fcfcf9;
-  --paper-1: #f1f1ec;
-  --paper-2: #e6e7e0;
-  --paper-3: #d9dbd2;
-  --paper-4: #c6c9bd;
+  /* Primitive: blue-grey ramp, light to dark. No warm neutrals. */
+  --paper-0: #ffffff;
+  --paper-1: #f4f5f7;
+  --paper-2: #e9ebef;
+  --paper-3: #dde1e7;
+  --paper-4: #c3c9d1;
 
   /* Primitive: ink ramp. */
-  --ink-1: #131519;
-  --ink-2: #2c2f36;
-  --ink-3: #565b63;
-  --ink-4: #868d94;
+  --ink-1: #111318;
+  --ink-2: #262a31;
+  --ink-3: #4d545e;
+  --ink-4: #7c8590;
 
   /* Primitive: the one accent hue (cobalt), one step per ground. */
   --signal-1: #1d2fbf;
@@ -65,10 +65,10 @@
   --chart-5: var(--paper-4);
 
   /* Semantic: success. A deep pine, far from the accent's hue. */
-  --success: #14352a;
-  --success-foreground: #eef4ee;
-  --success-muted: #b9d6c8;
-  --success-indicator: #79d69a;
+  --success: #0f3d33;
+  --success-foreground: #e9f4f1;
+  --success-muted: #bcd8d2;
+  --success-indicator: #6fd598;
 
   --radius: 0.375rem;
   --sidebar: var(--paper-2);
