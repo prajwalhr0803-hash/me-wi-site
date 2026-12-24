@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Progress } from "@prajwalraopersonal/my-ui/ui/progress";
 
 /**
@@ -14,19 +14,32 @@ import { Progress } from "@prajwalraopersonal/my-ui/ui/progress";
  *
  * Notes:
  * - The hide timeout is never cleared in cleanup, so React StrictMode
- *   double-mounting can't prevent it from firing.
- * - `window.__lsShown` guards against re-showing after the first mount.
+ *   double-mounting can't prevent the exit from firing.
+ * - `window.__lsShown` is lost on refresh (so the mask shows on refresh)
+ *   but survives client navigation (so it doesn't re-appear).
+ * - `timeoutScheduled` distinguishes StrictMode re-mount (let first mount's
+ *   timeout handle exit) from real navigation remount (hide immediately).
+ * - The element stays mounted during the 1000ms fade-out so the exit
+ *   transition actually plays instead of disappearing abruptly.
  */
 export function LoadingScreen() {
-  const [isLoading, setIsLoading] = useState(true);
+  const [isVisible, setIsVisible] = useState(true);
+  const [isExiting, setIsExiting] = useState(false);
   const [progress, setProgress] = useState(0);
+  const timeoutScheduled = useRef(false);
 
   useEffect(() => {
     if ((window as any).__lsShown) {
-      setIsLoading(false);
+      // StrictMode second mount: first mount's timeout is already scheduled,
+      // so keep the mask visible and let it exit on its own.
+      // Real navigation remount: timeoutScheduled is false, so hide now.
+      if (!timeoutScheduled.current) {
+        setIsVisible(false);
+      }
       return;
     }
     (window as any).__lsShown = true;
+    timeoutScheduled.current = true;
 
     let p = 0;
     const iv = setInterval(() => {
@@ -34,24 +47,27 @@ export function LoadingScreen() {
       setProgress(p);
     }, 70);
 
-    // 1400 ms so the mask is visible on load and long enough for scroll
-    // restoration + Lenis to settle before it fades out.
+    // 2000 ms so the mask is clearly visible on load and long enough for
+    // scroll restoration + Lenis to settle before it fades out.
     const t = setTimeout(() => {
       clearInterval(iv);
-      setIsLoading(false);
-    }, 1400);
+      setIsExiting(true);
+      setTimeout(() => setIsVisible(false), 1000);
+    }, 2000);
 
     return () => {
-      // Intentionally do NOT clear the hide timeout: StrictMode cleanup
-      // would otherwise clear it and leave the screen stuck at loading.
+      // Don't clear the timeout: StrictMode cleanup would prevent exit.
+      // Don't hide: StrictMode remount needs to stay visible.
     };
   }, []);
 
-  if (!isLoading) return null;
+  if (!isVisible) return null;
 
   return (
     <div
-      className="fixed inset-0 z-[100] bg-background flex flex-col items-center justify-center gap-4 transition-opacity duration-700 ease-out"
+      className={`fixed inset-0 z-[100] bg-background flex flex-col items-center justify-center gap-4 transition-opacity duration-1000 ${
+        isExiting ? "opacity-0" : ""
+      }`}
       aria-hidden="true"
     >
       <Progress value={progress} className="w-[20rem] h-1" />
